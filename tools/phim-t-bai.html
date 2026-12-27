@@ -1,0 +1,10 @@
+<!-- KHTN6-PHIM-T: giữ phím T để mở Giơ Thẻ khi bài chạy trong website. Xoá khối này là bài trở lại như cũ. -->
+<script>(function(){if(window.parent===window)return;var h=0,luc=0,nghi=[];
+function go(t){return t&&(t.isContentEditable||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.tagName==='INPUT'&&!/^(button|checkbox|radio|range|submit|reset|color|file)$/i.test(t.type))}
+function thoi(){clearTimeout(h);h=0}
+addEventListener('keydown',function(e){if(e.code!=='KeyT'||e.repeat||h||e.ctrlKey||e.metaKey||e.altKey||go(e.target))return;luc=e.timeStamp;h=setTimeout(goi,550)},true);
+function goi(){h=0;parent.postMessage({khtn6:'giu-T'},'*')}
+addEventListener('keyup',function(e){if(e.code!=='KeyT')return;var du=h&&e.timeStamp-luc>=550;thoi();if(du)goi()},true);addEventListener('blur',thoi);
+addEventListener('message',function(e){if(e.source!==parent||!e.data)return;if(e.data.khtn6==='nghi'){nghi=[].filter.call(document.querySelectorAll('video,audio'),function(m){return!m.paused&&!m.muted});nghi.forEach(function(m){m.pause()})}
+else if(e.data.khtn6==='tiep'){nghi.forEach(function(m){var p=m.play();if(p)p.catch(function(){})});nghi=[]}})})();</script>
+<!-- /KHTN6-PHIM-T -->

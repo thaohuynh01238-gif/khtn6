@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài 21. Thực hành: Quan sát và phân biệt một số loại tế bào</title>
+<link rel="icon" href="../../design/logo/favicon-32.png">
+<link rel="stylesheet" href="../../design/fonts-local.css">
+<link rel="stylesheet" href="../phieu.css">
+</head>
+<body>
+<div id="phieu"></div>
+<script>
+/* Phiếu Word của giáo viên, sinh bằng nguon-bai/lop-hoc/noi-dung/phieu-gv.py. Toạ độ ô tính trên trang rộng 1120 */
+window.PHIEU = {
+ "ma": "bai-21",
+ "luuTam": "bai-21-gv",
+ "tep": "Phiếu Bài 21",
+ "tieuDe": "Bài 21. Thực hành: Quan sát và phân biệt một số loại tế bào",
+ "rong": 1120,
+ "cao": 2246,
+ "ngay": {
+  "x": 753,
+  "y": 286,
+  "co": 18,
+  "chu": ""
+ },
+ "le": 8,
+ "dem": 4,
+ "phong": 430,
+ "o": [
+  {
+   "k": "ten",
+   "ten": "Họ và tên",
+   "x": 202,
+   "y": 262,
+   "w": 357,
+   "h": 35,
+   "batBuoc": true,
+   "kieu": "dong",
+   "toiDa": 60,
+   "vung": [
+    200,
+    260,
+    361,
+    39
+   ]
+  },
+  {
+   "k": "lop",
+   "ten": "Lớp",
+   "x": 619,
+   "y": 262,
+   "w": 59,
+   "h": 35,
+   "batBuoc": true,
+   "kieu": "dong",
+   "toiDa": 60,
+   "vung": [
+    617,
+    260,
+    63,
+    39
+   ]
+  },
+  {
+   "k": "t1",
+   "ten": "Dụng cụ 1: tên",
+   "x": 176,
+   "y": 619,
+   "w": 125,
+   "h": 32,
+   "kieu": "dong",
+   "toiDa": 30,
+   "hoi": "Câu 1. Dụng cụ 1 (que cán gỗ, đầu kim loại nhọn) tên là gì?",
+   "vung": [
+    174,
+    617,
+    129,
+    36
+   ]
+  },
+  {
+   "k": "d1",
+   "ten": "Dụng cụ 1: dùng để",
+   "x": 104,
+   "y": 688,
+   "w": 209,
+   "h": 36,
+   "toiDa": 90,
+   "hoi": "Câu 1. Dụng cụ 1 (que cán gỗ, đầu kim loại nhọn) dùng để làm gì?",
+   "vung": [
+    102,
+    686,
+    213,
+    40
+   ]
+  },
+  {
+   "k": "t2",
+   "ten": "Dụng cụ 2: tên",
+   "x": 403,
+   "y": 619,
+   "w": 125,
+   "h": 32,
+   "kieu": "dong",
+   "toiDa": 30,
+   "hoi": "Câu 1. Dụng cụ 2 (các tấm vuông mỏng trong suốt) tên là gì?",
+   "vung": [
+    401,
+    617,
+    129,
+    36
+   ]
+  },
+  {
+   "k": "d2",
+   "ten": "Dụng cụ 2: dùng để",
+   "x": 331,
+   "y": 688,
+   "w": 209,
+   "h": 36,
+   "toiDa": 90,
+   "hoi": "Câu 1. Dụng cụ 2 (các tấm vuông mỏng trong suốt) dùng để làm gì?",
+   "vung": [
+    329,
+    686,
+    213,
+    40
+   ]
+  },
+  {
+   "k": "t3",
+   "ten": "Dụng cụ 3: tên",
+   "x": 629,
+   "y": 619,
+   "w": 125,
+   "h": 32,
+   "kieu": "dong",
+   "toiDa": 30,
+   "hoi": "Câu 1. Dụng cụ 3 (ống có bầu bóp) tên là gì?",
+   "vung": [
+    627,
+    617,
+    129,
+    36
+   ]
+  },
+  {
+   "k": "d3",
+   "ten": "Dụng cụ 3: dùng để",
+   "x": 557,
+   "y": 688,
+   "w": 209,
+   "h": 36,
+   "toiDa": 90,
+   "hoi": "Câu 1. Dụng cụ 3 (ống có bầu bóp) dùng để làm gì?",
+   "vung": [
+    555,
+    686,
+    213,
+    40
+   ]
+  },
+  {
+   "k": "t4",
+   "ten": "Dụng cụ 4: tên",
+   "x": 856,
+   "y": 619,
+   "w": 125,
+   "h": 32,
+   "kieu": "dong",
+   "toiDa": 30,
+   "hoi": "Câu 1. Dụng cụ 4 (các tấm chữ nhật dài trong suốt) tên là gì?",
+   "vung": [
+    854,
+    617,
+    129,
+    36
+   ]
+  },
+  {
+   "k": "d4",
+   "ten": "Dụng cụ 4: dùng để",
+   "x": 784,
+   "y": 688,
+   "w": 209,
+   "h": 36,
+   "toiDa": 90,
+   "hoi": "Câu 1. Dụng cụ 4 (các tấm chữ nhật dài trong suốt) dùng để làm gì?",
+   "vung": [
+    782,
+    686,
+    213,
+    40
+   ]
+  },
+  {
+   "k": "t5",
+   "ten": "Dụng cụ 5: tên",
+   "x": 176,
+   "y": 858,
+   "w": 125,
+   "h": 32,
+   "kieu": "dong",
+   "toiDa": 30,
+   "hoi": "Câu 1. Dụng cụ 5 (xấp giấy trắng) tên là gì?",
+   "vung": [
+    174,
+    856,
+    129,
+    36
+   ]
+  },
+  {
+   "k": "d5",
+   "ten": "Dụng cụ 5: dùng để",
+   "x": 104,
+   "y": 927,
+   "w": 209,
+   "h": 36,
+   "toiDa": 90,
+   "hoi": "Câu 1. Dụng cụ 5 (xấp giấy trắng) dùng để làm gì?",
+   "vung": [
+    102,
+    925,
+    213,
+    40
+   ]
+  },
+  {
+   "k": "t6",
+   "ten": "Dụng cụ 6: tên",
+   "x": 403,
+   "y": 858,
+   "w": 125,
+   "h": 32,
+   "kieu": "dong",
+   "toiDa": 30,
+   "hoi": "Câu 1. Dụng cụ 6 (dụng cụ có lưỡi sắc) tên là gì?",
+   "vung": [
+    401,
+    856,
+    129,
+    36
+   ]
+  },
+  {
+   "k": "d6",
+   "ten": "Dụng cụ 6: dùng để",
+   "x": 331,
+   "y": 927,
+   "w": 209,
+   "h": 36,
+   "toiDa": 90,
+   "hoi": "Câu 1. Dụng cụ 6 (dụng cụ có lưỡi sắc) dùng để làm gì?",
+   "vung": [
+    329,
+    925,
+    213,
+    40
+   ]
+  },
+  {
+   "k": "t7",
+   "ten": "Dụng cụ 7: tên",
+   "x": 629,
+   "y": 858,
+   "w": 125,
+   "h": 32,
+   "kieu": "dong",
+   "toiDa": 30,
+   "hoi": "Câu 1. Dụng cụ 7 (đĩa tròn có nắp) tên là gì?",
+   "vung": [
+    627,
+    856,
+    129,
+    36
+   ]
+  },
+  {
+   "k": "d7",
+   "ten": "Dụng cụ 7: dùng để",
+   "x": 557,
+   "y": 927,
+   "w": 209,
+   "h": 36,
+   "toiDa": 90,
+   "hoi": "Câu 1. Dụng cụ 7 (đĩa tròn có nắp) dùng để làm gì?",
+   "vung": [
+    555,
+    925,
+    213,
+    40
+   ]
+  },
+  {
+   "k": "t8",
+   "ten": "Dụng cụ 8: tên",
+   "x": 856,
+   "y": 858,
+   "w": 125,
+   "h": 32,
+   "kieu": "dong",
+   "toiDa": 30,
+   "hoi": "Câu 1. Dụng cụ 8 (dụng cụ kim loại đầu tròn lõm) tên là gì?",
+   "vung": [
+    854,
+    856,
+    129,
+    36
+   ]
+  },
+  {
+   "k": "d8",
+   "ten": "Dụng cụ 8: dùng để",
+   "x": 784,
+   "y": 927,
+   "w": 209,
+   "h": 36,
+   "toiDa": 90,
+   "hoi": "Câu 1. Dụng cụ 8 (dụng cụ kim loại đầu tròn lõm) dùng để làm gì?",
+   "vung": [
+    782,
+    925,
+    213,
+    40
+   ]
+  },
+  {
+   "k": "b1",
+   "ten": "Câu 2, chỗ trống 1",
+   "x": 319,
+   "y": 1169,
+   "w": 132,
+   "h": 30,
+   "kieu": "dong",
+   "toiDa": 20,
+   "hoi": "Câu 2. Chỗ trống (1). Chọn: 10x, 40x, 7 – 8 mm, biểu bì, dao mổ, giấy thấm, kim mũi mác, nước cất, trượt lamen",
+   "vung": [
+    317,
+    1167,
+    136,
+    34
+   ]
+  },
+  {
+   "k": "b2",
+   "ten": "Câu 2, chỗ trống 2",
+   "x": 396,
+   "y": 1201,
+   "w": 138,
+   "h": 30,
+   "kieu": "dong",
+   "toiDa": 20,
+   "hoi": "Câu 2. Chỗ trống (2). Chọn: 10x, 40x, 7 – 8 mm, biểu bì, dao mổ, giấy thấm, kim mũi mác, nước cất, trượt lamen",
+   "vung": [
+    394,
+    1199,
+    142,
+    34
+   ]
+  },
+  {
+   "k": "b3",
+   "ten": "Câu 2, chỗ trống 3",
+   "x": 722,
+   "y": 1201,
+   "w": 132,
+   "h": 30,
+   "kieu": "dong",
+   "toiDa": 20,
+   "hoi": "Câu 2. Chỗ trống (3). Chọn: 10x, 40x, 7 – 8 mm, biểu bì, dao mổ, giấy thấm, kim mũi mác, nước cất, trượt lamen",
+   "vung": [
+    720,
+    1199,
+    136,
+    34
+   ]
+  },
+  {
+   "k": "b4",
+   "ten": "Câu 2, chỗ trống 4",
+   "x": 304,
+   "y": 1234,
+   "w": 138,
+   "h": 30,
+   "kieu": "dong",
+   "toiDa": 20,
+   "hoi": "Câu 2. Chỗ trống (4). Chọn: 10x, 40x, 7 – 8 mm, biểu bì, dao mổ, giấy thấm, kim mũi mác, nước cất, trượt lamen",
+   "vung": [
+    302,
+    1232,
+    142,
+    34
+   ]
+  },
+  {
+   "k": "b5",
+   "ten": "Câu 2, chỗ trống 5",
+   "x": 479,
+   "y": 1282,
+   "w": 132,
+   "h": 30,
+   "kieu": "dong",
+   "toiDa": 20,
+   "hoi": "Câu 2. Chỗ trống (5). Chọn: 10x, 40x, 7 – 8 mm, biểu bì, dao mổ, giấy thấm, kim mũi mác, nước cất, trượt lamen",
+   "vung": [
+    477,
+    1280,
+    136,
+    34
+   ]
+  },
+  {
+   "k": "b6",
+   "ten": "Câu 2, chỗ trống 6",
+   "x": 265,
+   "y": 1315,
+   "w": 131,
+   "h": 30,
+   "kieu": "dong",
+   "toiDa": 20,
+   "hoi": "Câu 2. Chỗ trống (6). Chọn: 10x, 40x, 7 – 8 mm, biểu bì, dao mổ, giấy thấm, kim mũi mác, nước cất, trượt lamen",
+   "vung": [
+    263,
+    1313,
+    135,
+    34
+   ]
+  },
+  {
+   "k": "b7",
+   "ten": "Câu 2, chỗ trống 7",
+   "x": 604,
+   "y": 1315,
+   "w": 132,
+   "h": 30,
+   "kieu": "dong",
+   "toiDa": 20,
+   "hoi": "Câu 2. Chỗ trống (7). Chọn: 10x, 40x, 7 – 8 mm, biểu bì, dao mổ, giấy thấm, kim mũi mác, nước cất, trượt lamen",
+   "vung": [
+    602,
+    1313,
+    136,
+    34
+   ]
+  },
+  {
+   "k": "b8",
+   "ten": "Câu 2, chỗ trống 8",
+   "x": 692,
+   "y": 1365,
+   "w": 132,
+   "h": 30,
+   "kieu": "dong",
+   "toiDa": 20,
+   "hoi": "Câu 2. Chỗ trống (8). Chọn: 10x, 40x, 7 – 8 mm, biểu bì, dao mổ, giấy thấm, kim mũi mác, nước cất, trượt lamen",
+   "vung": [
+    690,
+    1363,
+    136,
+    34
+   ]
+  },
+  {
+   "k": "b9",
+   "ten": "Câu 2, chỗ trống 9",
+   "x": 393,
+   "y": 1397,
+   "w": 138,
+   "h": 30,
+   "kieu": "dong",
+   "toiDa": 20,
+   "hoi": "Câu 2. Chỗ trống (9). Chọn: 10x, 40x, 7 – 8 mm, biểu bì, dao mổ, giấy thấm, kim mũi mác, nước cất, trượt lamen",
+   "vung": [
+    391,
+    1395,
+    142,
+    34
+   ]
+  },
+  {
+   "k": "p1",
+   "ten": "Câu 3. Thành phần 1",
+   "x": 563,
+   "y": 1781,
+   "w": 414,
+   "h": 33,
+   "kieu": "dong",
+   "hoi": "Câu 3. Thành phần số 1 là gì?",
+   "toiDa": 60,
+   "vung": [
+    561,
+    1779,
+    418,
+    37
+   ]
+  },
+  {
+   "k": "v1",
+   "ten": "Câu 3. Vai trò 1",
+   "x": 613,
+   "y": 1819,
+   "w": 364,
+   "h": 69,
+   "toiDa": 160,
+   "hoi": "Câu 3. Vai trò của thành phần số 1",
+   "vung": [
+    611,
+    1817,
+    368,
+    73
+   ]
+  },
+  {
+   "k": "p2",
+   "ten": "Câu 3. Thành phần 2",
+   "x": 563,
+   "y": 1893,
+   "w": 414,
+   "h": 33,
+   "kieu": "dong",
+   "hoi": "Câu 3. Thành phần số 2 là gì?",
+   "toiDa": 60,
+   "vung": [
+    561,
+    1891,
+    418,
+    37
+   ]
+  },
+  {
+   "k": "v2",
+   "ten": "Câu 3. Vai trò 2",
+   "x": 613,
+   "y": 1930,
+   "w": 364,
+   "h": 69,
+   "toiDa": 160,
+   "hoi": "Câu 3. Vai trò của thành phần số 2",
+   "vung": [
+    611,
+    1928,
+    368,
+    73
+   ]
+  },
+  {
+   "k": "p3",
+   "ten": "Câu 3. Thành phần 3",
+   "x": 563,
+   "y": 2002,
+   "w": 414,
+   "h": 33,
+   "kieu": "dong",
+   "hoi": "Câu 3. Thành phần số 3 là gì?",
+   "toiDa": 60,
+   "vung": [
+    561,
+    2000,
+    418,
+    37
+   ]
+  },
+  {
+   "k": "v3",
+   "ten": "Câu 3. Vai trò 3",
+   "x": 613,
+   "y": 2040,
+   "w": 364,
+   "h": 69,
+   "toiDa": 160,
+   "hoi": "Câu 3. Vai trò của thành phần số 3",
+   "vung": [
+    611,
+    2038,
+    368,
+    73
+   ]
+  }
+ ],
+ "deBai": "Ba câu hỏi chuẩn bị cho tiết thực hành",
+ "trang": [
+  1584,
+  662
+ ]
+};
+</script>
+<script src="nen.js"></script>
+<script src="../cau-hinh.js"></script>
+<script src="../qrcode.js"></script>
+<script src="../phieu.js"></script>
+</body>
+</html>

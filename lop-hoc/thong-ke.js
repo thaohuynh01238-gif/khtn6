@@ -1,0 +1,25 @@
+/* Tính số liệu thống kê từ các bảng đã tải. Không đụng giao diện để thử được trong Node. */
+(function (W) {
+'use strict';
+var co = function (s) { return s === true || /^(c|có|x|1|true)$/i.test(String(s == null ? '' : s).trim()); }, ms = function (s) { var t = Date.parse(s); return isNaN(t) ? 0 : t; }, ngayVN = function (t) { return Math.floor((t + 7 * 36e5) / 864e5); }, tb = function (a) { return a.length ? a.reduce(function (x, y) { return x + y; }, 0) / a.length : null; };
+var MUC = [['Dưới 5', 0, 5], ['5 đến dưới 6,5', 5, 6.5], ['6,5 đến dưới 8', 6.5, 8], ['8 trở lên', 8, 11]];
+/* L = {lop:'' | '6/8', bai:'' | 'bai-18', ngay: 0 | số ngày gần đây} */
+function tinh(T, L, nay) {
+  nay = nay || Date.now(); var HS = T.TaiKhoan.filter(function (u) { return u.vai === 'HS' && !co(u.khoa) && (L.lop ? u.lop === L.lop : u.lop !== 'Thử'); }), H = {}; HS.forEach(function (h) { H[h.ma] = { h: h, b: {}, n: 0, cuoi: 0 }; });
+  var tu = L.ngay ? ngayVN(nay) - L.ngay + 1 : 0, loc = function (x) { return H[x.ma] && (!L.bai || x.bai === L.bai) && ngayVN(ms(x.luc)) >= tu; }, BL = T.BaiLam.filter(loc).sort(function (a, b) { return ms(a.luc) - ms(b.luc); }), CB = T.ChuanBi.filter(loc);
+  var lop = HS.map(function (h) { return h.lop; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).sort(), daLam = {}; BL.forEach(function (x) { daLam[x.bai] = 1; }); var daCb = {}; CB.forEach(function (x) { daCb[x.bai] = 1; });
+  var bai = T.BaiHoc.filter(function (b) { return (!L.bai || b.bai === L.bai) && (co(b.lt) || daLam[b.bai]); }), baiCb = T.BaiHoc.filter(function (b) { return (!L.bai || b.bai === L.bai) && (co(b.cb) || daCb[b.bai]); });
+  BL.forEach(function (x) { var s = H[x.ma], d = +x.diem || 0, k = s.b[x.bai] = s.b[x.bai] || { dau: d, cao: d, n: 0 }; k.cao = Math.max(k.cao, d); k.n++; s.n++; s.cuoi = ms(x.luc); });
+  var phan = {}, xem = {}; CB.forEach(function (x) { (phan[x.bai] = phan[x.bai] || {})[x.ma] = 1; xem[x.ma] = 1; });
+  var hs = HS.map(function (h) { var s = H[h.ma], c = [], d = []; bai.forEach(function (b) { var k = s.b[b.bai]; if (k) { c.push(k.cao); if (k.n > 1) d.push(k.cao - k.dau); } }); return { ma: h.ma, ten: h.ten, lop: h.lop, stt: +h.stt || 0, lam: c.length, mo: bai.length, luot: s.n, tb: tb(c), tien: tb(d), cuoi: s.cuoi, cb: baiCb.filter(function (b) { return phan[b.bai] && phan[b.bai][h.ma]; }).length }; });
+  var caoL = {}; lop.forEach(function (l) { caoL[l] = []; }); HS.forEach(function (h) { Object.keys(H[h.ma].b).forEach(function (b) { caoL[h.lop].push(H[h.ma].b[b].cao); }); }); var tat = [].concat.apply([], lop.map(function (l) { return caoL[l]; }));
+  var theoBai = bai.map(function (b) { var o = { bai: b.bai, ten: b.ten, lop: {} }; lop.forEach(function (l) { var c = HS.filter(function (h) { return h.lop === l; }), k = c.map(function (h) { return H[h.ma].b[b.bai]; }).filter(Boolean); o.lop[l] = { si: c.length, n: k.length, tb: tb(k.map(function (x) { return x.cao; })), cb: c.filter(function (h) { return phan[b.bai] && phan[b.bai][h.ma]; }).length }; }); return o; });
+  var nN = L.ngay || 14, ngay = []; for (var i = nN - 1; i >= 0; i--) ngay.push({ d: ngayVN(nay) - i, n: 0 }); BL.forEach(function (x) { var j = ngayVN(ms(x.luc)) - ngay[0].d; if (ngay[j]) ngay[j].n++; });
+  /* câu khó: chỉ tính lần làm đầu của mỗi em để làm lại nhiều lần không kéo lệch */
+  var C = {}, dau = {}, dang = {}; BL.forEach(function (x) { var k = x.ma + '|' + x.bai, ct; if (dau[k]) return; dau[k] = 1; try { ct = JSON.parse(x.ct); } catch (e) { return; } ct.forEach(function (c) { var s = C[c[0]] = C[c[0]] || { n: 0, p: 0, tl: {} }; s.n++; s.p += +c[2] || 0; s.tl[c[1]] = (s.tl[c[1]] || 0) + 1; }); });
+  var cau = T.CauHoi.filter(function (c) { return C[c.id]; }).map(function (c) { var s = C[c.id], q = dang[c.dang] = dang[c.dang] || { n: 0, p: 0 }; q.n += s.n; q.p += s.p; var x = c.dang === 'ABCD' ? Object.keys(s.tl).filter(function (k) { return k && k !== String(c.dap).toLowerCase(); }).sort(function (a, b) { return s.tl[b] - s.tl[a]; })[0] : ''; return { id: c.id, bai: c.bai, dang: c.dang, hoi: c.hoi, n: s.n, dung: s.p / s.n, nham: x ? { k: x.toUpperCase(), chu: c[x], n: s.tl[x] } : null, dap: c.dang === 'ABCD' ? c.dap + '. ' + c[String(c.dap).toLowerCase()] : String(c.dap) }; }).sort(function (a, b) { return a.dung - b.dung || b.n - a.n; });
+  return { lop: lop, bai: bai, siSo: HS.length, daLam: hs.filter(function (h) { return h.lam; }).length, luot: BL.length, tb: tb(tat), dat: tat.length ? tat.filter(function (x) { return x >= 5; }).length / tat.length : null, chuanBi: HS.filter(function (h) { return xem[h.ma]; }).length, tre: BL.filter(function (x) { return co(x.tre); }).length,
+    phanBo: MUC.map(function (m) { var o = { ten: m[0], lop: {} }; lop.forEach(function (l) { o.lop[l] = caoL[l].filter(function (x) { return x >= m[1] && x < m[2]; }).length; }); return o; }), theoBai: theoBai, ngay: ngay, cau: cau, dang: dang, hs: hs };
+}
+W.THONG_KE = { tinh: tinh }; if (typeof module === 'object' && module.exports) module.exports = W.THONG_KE;
+})(typeof window === 'undefined' ? globalThis : window);

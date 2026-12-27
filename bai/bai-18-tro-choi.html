@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kích thước và hình dạng tế bào · Trò chơi và bài tập</title>
+<meta name="claude:search" content="Bộ trò chơi và bài tập tương tác cho học sinh lớp 6 về kích thước và hình dạng tế bào: tranh biện bốn bạn A, B, C, D, xếp theo kích thước, mắt thường hay kính hiển vi, nhận biết hình dạng tế bào, kèm phiếu bài tập trắc nghiệm, điền khuyết, tự luận. Giao diện nền xanh đậm, chấm điểm ngay.">
+<style>
+:root{--bg:#0c1626;--card:#13243a;--line:#2f4a66;--tx:#eaf4ff;--mut:#a9bfd0;--ac:#3fd3ee;--ok:#35d48a;--bad:#ff6b7a;--warn:#ffd35c}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,"Segoe UI",Arial,sans-serif}
+header{padding:14px 16px 4px;max-width:980px;margin:auto}header small{color:var(--ac);font-weight:700;letter-spacing:.04em}
+h1{margin:2px 0 6px;font-size:clamp(20px,3.4vw,30px)}h2{margin:0 0 6px;font-size:clamp(18px,2.6vw,24px)}h3{margin:14px 0 6px;font-size:17px;color:var(--ac)}
+nav{position:sticky;top:0;z-index:5;background:#0c1626ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav div{max-width:980px;margin:auto;display:flex;gap:6px;padding:8px 12px;overflow-x:auto}
+nav button{flex:none;white-space:nowrap}
+button{font:600 15px inherit;font-family:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;min-height:42px}
+button:hover:not(:disabled){border-color:var(--ac)}button:disabled{cursor:default}
+button.on{background:#163a56;color:#caf7ff;border-color:var(--ac)}button.go{background:var(--ac);color:#06202a;border-color:var(--ac)}
+main{max-width:980px;margin:auto;padding:12px}section.tab{display:none}section.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.mut{color:var(--mut);font-size:14px}.score{float:right;font-size:14px;color:var(--warn);font-weight:700}
+.bubbles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.bubbles[hidden]{display:none}
+.bubble{text-align:left;border-radius:18px;padding:12px 14px;color:#10202e;border:3px solid transparent;font-weight:500;font-size:15px;line-height:1.4}
+.bubble b{display:block;margin-bottom:2px;font-size:17px}
+.bA{background:#fff1a8}.bB{background:#5fb4ea}.bC{background:#f7a3b0}.bD{background:#cf9fe0}
+.bubble.right{border-color:var(--ok);box-shadow:0 0 0 3px #35d48a55}.bubble.wrong{border-color:var(--bad)}
+.opts{display:grid;gap:8px;margin:10px 0}.opts button{text-align:left;font-weight:500}
+.opts button.right,.two button.right{background:#0f3d2b;border-color:var(--ok)}.opts button.wrong,.two button.wrong{background:#431a23;border-color:var(--bad)}
+.fb{margin-top:8px;padding:9px 12px;border-radius:10px;background:#0b1a2b;border-left:4px solid var(--ac);font-size:15px}
+.fb.ok{border-color:var(--ok)}.fb.no{border-color:var(--bad)}
+#t1 .fb.ok{background:#0f352a}
+#t1 .fb.no{background:#381e2a}
+.bubbles button,#t1 .opts button,#t3 .two button,#t4 .opts button{position:relative;padding-inline-end:49px}
+.verdict-mark{position:absolute;inset-inline-end:9px;top:50%;transform:translateY(-50%);
+  display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  font-size:23px;font-weight:800;line-height:1;color:#0c1626;background:var(--bad)}
+.right .verdict-mark{background:var(--ok)}
+.verdict-status{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.pool button,.slots .slot{min-width:150px;text-align:center}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.slot{border:2px dashed var(--line);border-radius:10px;padding:8px;min-height:50px;color:var(--mut);font-size:14px;display:flex;align-items:center;justify-content:center;text-align:center}
+.slot.f{border-style:solid;color:var(--tx);background:#163a56}.slot.right{border-color:var(--ok);background:#0f3d2b}.slot.wrong{border-color:var(--bad);background:#431a23}
+.big{font-size:clamp(20px,3vw,28px);font-weight:700;text-align:center;padding:18px 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two button{min-height:64px;font-size:17px}
+.bar{height:8px;background:#0b1a2b;border-radius:6px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.cell{display:block;margin:6px auto;width:min(260px,70%);height:auto;background:#0b1a2b;border-radius:12px}
+img.cell{width:min(294px,70%);object-fit:contain}
+select{font:inherit;color:var(--tx);background:#0b1a2b;border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:100%}
+textarea{width:100%;min-height:80px;font:inherit;color:var(--tx);background:#0b1a2b;border:1px solid var(--line);border-radius:10px;padding:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.end{text-align:center;padding:10px}.end b{font-size:26px;color:var(--warn)}
+</style></head><body>
+<header><small>KHTN 6 · KẾT NỐI TRI THỨC · BÀI 18</small><h1>Kích thước và hình dạng tế bào</h1>
+<div class="mut">4 trò chơi và 1 phiếu bài tập. Làm lần lượt hoặc chọn tuỳ ý. Điểm tổng: <b id="total" style="color:var(--warn)">0</b></div></header>
+<nav><div id="tabs"></div></nav>
+<main>
+
+<section class="tab" id="t1"><div class="card"><span class="score" id="s1"></span><h2>Trò chơi 1 · Ai đúng, ai sai?</h2>
+<p class="mut">Khi thảo luận về kích thước và hình dạng tế bào, bốn bạn học sinh có ý kiến như sau. Bước 1: chọn bạn phát biểu đúng. Bước 2: tìm ví dụ bác bỏ ba ý kiến còn lại. Nếu chưa đúng, em chọn lại. Mỗi câu đúng ngay lần đầu được 1 điểm.</p>
+<div class="bubbles" id="bub"></div><div id="g1"></div>
+<p id="opinion-status" class="verdict-status" role="status"></p></div></section>
+
+<section class="tab" id="t2"><div class="card"><span class="score" id="s2"></span><h2>Trò chơi 2 · Xếp theo kích thước</h2>
+<p class="mut">Bấm lần lượt các thẻ để xếp từ <b>nhỏ nhất đến lớn nhất</b>. Kích thước chỉ là số liệu gần đúng.</p>
+<div class="slots" id="slots"></div><div class="row pool" id="pool"></div>
+<div class="row"><button class="go" id="chk2">Kiểm tra</button><button id="und2">Bỏ thẻ cuối</button><button id="new2">Xáo lại</button></div><div id="fb2"></div></div></section>
+
+<section class="tab" id="t3"><div class="card"><span class="score" id="s3"></span><h2>Trò chơi 3 · Mắt thường hay kính hiển vi?</h2>
+<p class="mut">Mắt thường thường chỉ thấy vật cỡ từ khoảng 0,1 mm (100 µm) trở lên. Với mỗi tế bào, chọn cách quan sát phù hợp. Mỗi lần chơi có 6 thẻ. Nếu chưa đúng, em chọn lại. Mỗi câu đúng ngay lần đầu được 1 điểm.</p>
+<div class="bar"><i id="b3"></i></div><div id="g3"></div></div></section>
+
+<section class="tab" id="t4"><div class="card"><span class="score" id="s4"></span><h2>Trò chơi 4 · Đoán tế bào qua hình dạng</h2>
+<p class="mut">Quan sát hình và chọn tên tế bào. Phần này dùng ảnh trong SGK và sơ đồ minh họa. Nếu chưa đúng, em chọn lại. Mỗi câu đúng ngay lần đầu được 1 điểm.</p>
+<div class="bar"><i id="b4"></i></div><div id="g4"></div></div></section>
+
+<section class="tab" id="t5"><div class="card"><span class="score" id="s5"></span><h2>Phiếu bài tập</h2>
+<p class="mut">Hoàn thành ba phần rồi bấm <b>Chấm bài</b> ở cuối.</p>
+<h3>I. Trắc nghiệm</h3><div id="ex1"></div>
+<h3>II. Điền khuyết</h3><div id="ex2"></div>
+<h3>III. Tự luận</h3><div id="ex3"></div>
+<div class="row"><button class="go" id="mark5">Chấm bài</button><button id="rst5">Làm lại</button></div><div id="fb5"></div></div></section>
+</main>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const res={};function setScore(k,got,max){res[k]=[got,max];$('#s'+k).textContent='Điểm: '+got+'/'+max;
+  $('#total').textContent=Object.values(res).reduce((a,b)=>a+b[0],0)+'/'+Object.values(res).reduce((a,b)=>a+b[1],0)}
+const TABS=['1 · Ai đúng, ai sai?','2 · Xếp kích thước','3 · Mắt hay kính?','4 · Đoán hình dạng','Bài tập'];
+TABS.forEach((t,i)=>{const b=el('button','',t);b.onclick=()=>show(i+1);b.id='tb'+(i+1);$('#tabs').append(b)});
+function show(n){for(let i=1;i<=5;i++){$('#t'+i).classList.toggle('on',i===n);$('#tb'+i).classList.toggle('on',i===n)}scrollTo(0,0)}
+show(1);
+
+/* Bộ câu hỏi trắc nghiệm dùng chung */
+function markChoice(button,correct){
+  const previousMark=button.parentElement.querySelector('.verdict-mark');
+  if(previousMark){
+    previousMark.parentElement.classList.remove('right','wrong');
+    previousMark.remove();
+  }
+  button.classList.add(correct?'right':'wrong');
+  const mark=el('span','verdict-mark',correct?'✓':'✕');
+  mark.setAttribute('aria-hidden','true');
+  button.append(mark);
+}
+function mcq(box,q,done){
+  const card=el('div','');
+  card.append(el('div','',q.html));
+  const options=el('div',q.optionsClass||'opts');
+  const response=el('div');
+  let firstAttempt=true;
+  for(const [text,correct] of (q.keep?q.opts:shuffle(q.opts))){
+    const choice=el('button','',text);
+    choice.onclick=()=>{
+      markChoice(choice,correct);
+      const feedback=q.feedback
+        ? q.feedback(correct,q.why)
+        : el('div','fb '+(correct?'ok':'no'),correct?'Đúng! '+q.why:'Chưa đúng! Em hãy chọn lại.');
+      response.replaceChildren(feedback);
+      if(correct){
+        for(const button of options.children)button.disabled=true;
+        done(firstAttempt);
+      }
+      firstAttempt=false;
+    };
+    options.append(choice);
+  }
+  card.append(options,response);
+  box.append(card);
+}
+
+/* TRÒ CHƠI 1 */
+let opinionAudio;
+async function playOpinionCue(correct){
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio)return;
+  try{
+    opinionAudio??=new Audio();
+    const audio=opinionAudio;
+    if(audio.state!=='running')await audio.resume();
+    const start=audio.currentTime;
+    const notes=correct?[523.25,659.25,783.99]:[330,220];
+    for(const [index,pitch] of notes.entries()){
+      const at=start+index*.12;
+      const tone=audio.createOscillator(), volume=audio.createGain();
+      tone.type=correct?'sine':'triangle';
+      tone.frequency.value=pitch;
+      volume.gain.setValueAtTime(.001,at);
+      volume.gain.exponentialRampToValueAtTime(.14,at+.02);
+      volume.gain.exponentialRampToValueAtTime(.001,at+.18);
+      tone.connect(volume).connect(audio.destination);
+      tone.onended=()=>{tone.disconnect();volume.disconnect()};
+      tone.start(at);
+      tone.stop(at+.19);
+    }
+  }catch{
+    // Keep the visual result available if the browser blocks audio.
+  }
+}
+function opinionFeedback(correct,explanation){
+  const message=correct?'<strong>Đúng!</strong> '+explanation:'<strong>Chưa đúng!</strong> Em hãy chọn lại.';
+  const feedback=el('div','fb '+(correct?'ok':'no'),message);
+  $('#opinion-status').textContent=feedback.textContent;
+  void playOpinionCue(correct);
+  return feedback;
+}
+const SAY={A:'Tất cả các loại tế bào đều có cùng hình dạng, nhưng chúng luôn có kích thước khác nhau.',B:'Tất cả các loại tế bào đều có hình dạng và kích thước giống nhau.',C:'Tất cả các loại tế bào đều có cùng kích thước, nhưng hình dạng giữa chúng luôn khác nhau.',D:'Các loại tế bào khác nhau thường có kích thước và hình dạng khác nhau.'};
+const REF={
+A:{why:'Tế bào hồng cầu hình đĩa lõm, tế bào thần kinh có thân và nhiều nhánh, tế bào vi khuẩn dạng que: hình dạng khác nhau.',opts:[['Hồng cầu hình đĩa lõm còn tế bào thần kinh có nhiều nhánh dài',1],['Tế bào biểu bì lá và tế bào biểu bì hành đều dạng đa giác nên giống nhau',0],['Mọi tế bào đều có màng tế bào',0]]},
+B:{why:'Vi khuẩn chỉ cỡ vài µm, hình que hoặc cầu; tế bào thần kinh có nhánh dài. Hình dạng và kích thước đều khác nhau.',opts:[['Vi khuẩn rất nhỏ, hình que; tế bào thần kinh có nhánh dài',1],['Tế bào động vật và tế bào thực vật đều có nhân',0],['Hầu hết tế bào đều cần kính hiển vi để quan sát',0]]},
+C:{why:'Tế bào trứng cá cỡ milimét (nhìn được bằng mắt thường) còn vi khuẩn chỉ vài micrômét, nhỏ hơn hàng trăm lần.',opts:[['Tế bào trứng cá cỡ mm, còn vi khuẩn chỉ cỡ µm',1],['Hồng cầu và tế bào thần kinh khác hình dạng',0],['Mọi tế bào đều rất nhỏ và chỉ thấy bằng kính hiển vi',0]]}};
+(()=>{
+ const statements=$('#bub'), game=$('#g1');
+ const followups=Object.entries(REF), maxScore=1+followups.length;
+ let points=0,firstAttempt=true;
+
+ function advanceButton(label,action){
+   const row=el('div','row');
+   const button=el('button','go',label);
+   button.onclick=action;
+   row.append(button);
+   game.append(row);
+ }
+ function showFollowup(index){
+   statements.hidden=true;
+   game.replaceChildren();
+   $('#opinion-status').textContent='';
+   if(index===followups.length){
+     game.append(el('div','end','Đúng ngay lần đầu <b>'+points+'/'+maxScore+'</b><p>Bạn D phát biểu đúng. Các loại tế bào khác nhau thường có hình dạng và kích thước khác nhau.</p>'));
+     advanceButton('Chơi lại',()=>location.reload());
+     return;
+   }
+   const [letter,question]=followups[index];
+   const title=el('h3','','Bước 2 · Tìm ví dụ bác bỏ ('+(index+1)+'/'+followups.length+')');
+   title.tabIndex=-1;
+   game.append(title);
+   mcq(game,{
+     html:'<b>Bác bỏ ý kiến của bạn '+letter+'.</b> Ví dụ nào cho thấy bạn '+letter+' sai?',
+     opts:question.opts,why:question.why,feedback:opinionFeedback
+   },correctOnFirstAttempt=>{
+     if(correctOnFirstAttempt)points++;
+     setScore(1,points,maxScore);
+     advanceButton(index+1===followups.length?'Xem kết quả':'Câu tiếp theo',()=>showFollowup(index+1));
+   });
+   title.focus();
+ }
+ for(const [letter,statement] of Object.entries(SAY)){
+   const choice=el('button','bubble b'+letter,'<b>'+letter+'</b>'+statement);
+   choice.dataset.k=letter;
+   choice.onclick=()=>{
+     const correct=letter==='D';
+     markChoice(choice,correct);
+     if(correct&&firstAttempt)points++;
+     firstAttempt=false;
+     setScore(1,points,maxScore);
+     game.replaceChildren(opinionFeedback(correct,'Các loại tế bào khác nhau thường có hình dạng và kích thước khác nhau.'));
+     if(correct){
+       for(const button of statements.children)button.disabled=true;
+       advanceButton('Sang bước 2',()=>showFollowup(0));
+     }
+   };
+   statements.append(choice);
+ }
+})();
+
+/* TRÒ CHƠI 2 */
+const SZ=[['Vi khuẩn','khoảng 2 µm',2],['Hồng cầu người','khoảng 7 µm',7],['Tế bào lá cây','khoảng 50 µm',50],['Tế bào trứng cá','khoảng 1–2 mm',1500],['Tế bào trứng đà điểu','khoảng 15 cm',150000]];
+(()=>{let order=[],cards=[];const slots=$('#slots'),pool=$('#pool');
+ function draw(){slots.innerHTML='';for(let i=0;i<SZ.length;i++){const s=el('div','slot'+(order[i]?' f':''),order[i]?'<b>'+(i+1)+'. '+order[i][0]+'</b>':(i===0?'Nhỏ nhất':i===SZ.length-1?'Lớn nhất':'…'));slots.append(s)}
+  pool.innerHTML='';cards.forEach(c=>{if(order.includes(c))return;const b=el('button','',c[0]);b.onclick=()=>{order.push(c);draw()};pool.append(b)})}
+ function reset(){order=[];cards=shuffle(SZ);$('#fb2').innerHTML='';draw()}
+ $('#und2').onclick=()=>{order.pop();$('#fb2').innerHTML='';draw()};$('#new2').onclick=reset;
+ $('#chk2').onclick=()=>{if(order.length<SZ.length){$('#fb2').innerHTML='<div class="fb no">Em hãy xếp đủ '+SZ.length+' thẻ.</div>';return}
+  let n=0;[...slots.children].forEach((s,i)=>{const ok=order[i][2]===SZ[i][2];if(ok)n++;s.classList.add(ok?'right':'wrong')});
+  setScore(2,n,SZ.length);
+  $('#fb2').innerHTML='<div class="fb '+(n===5?'ok':'no')+'">'+(n===5?'Tuyệt vời! ':'Em đúng '+n+'/5 vị trí. ')+'Thứ tự đúng: '+SZ.map(x=>x[0]+' ('+x[1]+')').join(' &lt; ')+'.<br>Nhận xét: kích thước tế bào rất đa dạng, từ vài micrômét đến hàng chục xăng-ti-mét.</div>'};
+ reset()})();
+
+/* TRÒ CHƠI 3 */
+const EYE=[['Vi khuẩn (khoảng 2 µm)',0],['Hồng cầu người (khoảng 7 µm)',0],['Tế bào niêm mạc miệng (khoảng 50 µm)',0],['Tế bào trứng ếch (khoảng 1 mm)',1],['Tế bào trứng cá (khoảng 1–2 mm)',1],['Tế bào trứng đà điểu (khoảng 15 cm)',1]];
+function game3(){const g=$('#g3'),b3=$('#b3');g.innerHTML='';const deck=shuffle(EYE);let i=0,pts=0;
+ (function next(){b3.style.width=(i/deck.length*100)+'%';
+  if(i===deck.length){setScore(3,pts,deck.length);g.innerHTML='<div class="end">Đúng ngay lần đầu <b>'+pts+'/'+deck.length+'</b><p class="mut">Hầu hết tế bào rất nhỏ nên cần kính hiển vi. Một số ít, như tế bào trứng, đủ lớn để thấy bằng mắt thường.</p></div>';const r=el('button','go','Chơi lại');r.onclick=game3;g.append(r);return}
+  g.innerHTML='';
+  const [t,eye]=deck[i];
+  mcq(g,{
+    html:'<div class="big">'+t+'</div>',
+    opts:[['Mắt thường',eye===1],['Kính hiển vi',eye===0]],keep:true,optionsClass:'two',
+    why:t.split(' (')[0]+(eye?' đủ lớn để thấy bằng mắt thường.':' quá nhỏ, phải dùng kính hiển vi.')
+  },correctOnFirstAttempt=>{
+    if(correctOnFirstAttempt)pts++;
+    const n=el('button','go',i===deck.length-1?'Xem kết quả':'Thẻ tiếp');
+    n.onclick=()=>{i++;next()};
+    g.append(n)
+  });
+ })()}
+game3();
+
+/* TRÒ CHƠI 4 */
+const S=(inner)=>'<svg class="cell" viewBox="0 0 260 150">'+inner+'</svg>';
+const SH={
+ hc:S('<ellipse cx="130" cy="75" rx="62" ry="62" fill="#e0434f"/><ellipse cx="130" cy="75" rx="24" ry="24" fill="#a82734"/>'),
+ tk:S('<g stroke="#f0c14b" stroke-width="5" fill="none" stroke-linecap="round"><path d="M70 75 L28 40M70 75 L24 78M70 75 L32 112M70 75 L108 75 L240 75"/><path d="M50 58 L40 30M50 92 L44 128M240 75 L252 60M240 75 L254 90"/></g><circle cx="78" cy="75" r="22" fill="#f0c14b"/><circle cx="78" cy="75" r="8" fill="#8a6a10"/>'),
+ vk:'<img class="cell" id="rod-sample" src="data:image/jpeg;base64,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" width="294" height="295" alt="Ảnh phóng đại các mẫu thuôn dài, hai đầu tròn.">',
+ co:S('<path d="M20 75 Q130 14 240 75 Q130 136 20 75Z" fill="#c9739a"/><ellipse cx="130" cy="75" rx="30" ry="10" fill="#7d3c5b"/>'),
+ bb:S('<polygon points="130,15 196,45 196,105 130,135 64,105 64,45" fill="#8fd05a" stroke="#4a8a2a" stroke-width="5"/><ellipse cx="130" cy="75" rx="26" ry="32" fill="#5e3fa3" opacity=".8"/>')};
+const SHAPES=[['hc','Tế bào hồng cầu','Hình đĩa lõm hai mặt, nhỏ, linh hoạt, thuận lợi cho việc vận chuyển khí.'],['tk','Tế bào thần kinh','Có thân và nhiều nhánh, một nhánh rất dài, phù hợp để truyền tín hiệu đi xa.'],['vk','Tế bào vi khuẩn dạng que','Hình que nhỏ, cỡ vài micrômét, chỉ thấy bằng kính hiển vi.'],['co','Tế bào cơ trơn','Hình thoi dài, thuận lợi cho việc co và dãn.'],['bb','Tế bào biểu bì lá cây','Gần dạng đa giác, xếp sát nhau tạo thành lớp che phủ.']];
+function game4(){const g=$('#g4'),b4=$('#b4');g.innerHTML='';const deck=shuffle(SHAPES);let i=0,pts=0;
+ (function next(){b4.style.width=(i/deck.length*100)+'%';
+  if(i===deck.length){setScore(4,pts,deck.length);g.innerHTML='<div class="end">Đúng ngay lần đầu <b>'+pts+'/'+deck.length+'</b><p class="mut">Mỗi loại tế bào có hình dạng và kích thước riêng, phù hợp với chức năng của nó.</p></div>';const r=el('button','go','Chơi lại');r.onclick=game4;g.append(r);return}
+  g.innerHTML='';const [k,name,why]=deck[i];const box=el('div');
+  mcq(box,{html:SH[k]+'<b>Đây là tế bào nào?</b>',opts:shuffle(SHAPES).slice(0,5).map(x=>[x[1],x[0]===k]),why:name+': '+why},correctOnFirstAttempt=>{if(correctOnFirstAttempt)pts++;const n=el('button','go',i===deck.length-1?'Xem kết quả':'Hình tiếp');n.onclick=()=>{i++;next()};box.append(n)});g.append(box)})()}
+game4();
+
+/* PHIẾU BÀI TẬP */
+const E1=[
+ {q:'Câu 1. Phát biểu nào về kích thước và hình dạng tế bào là đúng?',opts:[['Các loại tế bào khác nhau thường có kích thước và hình dạng khác nhau',1],['Mọi tế bào đều có cùng hình dạng',0],['Mọi tế bào đều có cùng kích thước',0],['Mọi tế bào đều giống nhau cả hình dạng lẫn kích thước',0]],why:'Đó là ý kiến của bạn D.'},
+ {q:'Câu 2. Tế bào nào sau đây có thể quan sát bằng mắt thường?',opts:[['Tế bào trứng cá',1],['Vi khuẩn',0],['Hồng cầu người',0],['Tế bào niêm mạc miệng',0]],why:'Tế bào trứng cá có kích thước cỡ milimét nên nhìn thấy được.'},
+ {q:'Câu 3. Đơn vị nào sau đây nhỏ nhất?',opts:[['Micrômét (µm)',0],['Nanômét (nm)',1],['Milimét (mm)',0],['Xăng-ti-mét (cm)',0]],why:'1 mm = 1000 µm và 1 µm = 1000 nm, nên nm nhỏ nhất.'},
+ {q:'Câu 4. Hầu hết các tế bào có đặc điểm nào sau đây?',opts:[['Rất nhỏ, cần kính hiển vi để quan sát',1],['Lớn hơn 1 cm',0],['Cùng một hình cầu',0],['Đều thấy bằng mắt thường',0]],why:'Hầu hết tế bào có kích thước cỡ micrômét nên phải dùng kính hiển vi.'},
+ {q:'Câu 5. Tế bào thần kinh có nhiều nhánh, một nhánh rất dài. Điều này cho thấy:',opts:[['Hình dạng tế bào phù hợp với chức năng',1],['Mọi tế bào đều có nhánh',0],['Tế bào thần kinh nhỏ nhất',0],['Tế bào thần kinh giống hồng cầu',0]],why:'Hình dạng nhiều nhánh, dài giúp truyền tín hiệu đi xa.'},
+ {q:'Câu 6. Sắp xếp đúng theo thứ tự kích thước tăng dần là:',opts:[['Vi khuẩn, hồng cầu, trứng cá',1],['Trứng cá, hồng cầu, vi khuẩn',0],['Hồng cầu, trứng cá, vi khuẩn',0],['Vi khuẩn, trứng cá, hồng cầu',0]],why:'Vi khuẩn (vài µm) < hồng cầu (khoảng 7 µm) < trứng cá (cỡ mm).'}];
+const E2=[['Hầu hết tế bào có kích thước ____ nên phải dùng kính hiển vi.',['rất nhỏ','rất lớn','bằng nhau'],0],['Tế bào hồng cầu có hình ____, còn tế bào thần kinh có nhiều ____.',null],['1 mm = ____ µm.',['10','100','1000'],2]];
+const E3=[['Câu 1. Đọc ý kiến của bốn bạn A, B, C, D. Phát biểu của bạn nào đúng?','Bạn D đúng: các loại tế bào khác nhau thường có kích thước và hình dạng khác nhau.'],['Câu 2. Lấy ví dụ để giải thích vì sao phát biểu của A, B, C không đúng.','A sai: hồng cầu hình đĩa lõm, tế bào thần kinh nhiều nhánh nên hình dạng khác nhau.\nB sai: vi khuẩn cỡ µm, tế bào trứng cá cỡ mm, hình dạng và kích thước đều khác.\nC sai: vi khuẩn nhỏ hơn tế bào trứng cá hàng trăm lần nên không cùng kích thước.']];
+let sel1=[];
+function build5(){const a=$('#ex1'),b=$('#ex2'),c=$('#ex3');a.innerHTML=b.innerHTML=c.innerHTML='';$('#fb5').innerHTML='';sel1=[];
+ E1.forEach((q,i)=>{const d=el('div','card');d.append(el('b','',q.q));const o=el('div','opts');q.opts.forEach(([t,ok],j)=>{const bt=el('button','',t);bt.onclick=()=>{sel1[i]=j;[...o.children].forEach((x,k)=>x.classList.toggle('on',k===j))};o.append(bt)});d.append(o);a.append(d)});
+ const d=el('div','card');
+ d.append(el('p','','1. Hầu hết tế bào có kích thước '));const s1=el('select');['— chọn —','rất nhỏ','rất lớn','bằng nhau'].forEach(t=>s1.add(new Option(t)));d.lastChild.append(s1,' nên phải dùng kính hiển vi.');
+ d.append(el('p','','2. Tế bào hồng cầu có hình '));const s2=el('select');['— chọn —','đĩa lõm','que','thoi'].forEach(t=>s2.add(new Option(t)));const s3=el('select');['— chọn —','nhánh','nhân','lục lạp'].forEach(t=>s3.add(new Option(t)));d.lastChild.append(s2,', còn tế bào thần kinh có nhiều ',s3,'.');
+ d.append(el('p','','3. 1 mm = '));const s4=el('select');['— chọn —','10','100','1000'].forEach(t=>s4.add(new Option(t)));d.lastChild.append(s4,' µm.');
+ b.append(d);b._sel=[[s1,'rất nhỏ'],[s2,'đĩa lõm'],[s3,'nhánh'],[s4,'1000']];
+ E3.forEach(([q,ans],i)=>{const d=el('div','card');d.append(el('b','',q));const t=el('textarea');t.placeholder='Em viết câu trả lời…';d.append(t);const r=el('button','','Xem gợi ý đáp án');const h=el('div','fb','');h.hidden=true;h.innerHTML=ans.replace(/\n/g,'<br>');r.onclick=()=>{h.hidden=!h.hidden};d.append(r,h);c.append(d)})}
+$('#mark5').onclick=()=>{let n=0,m=0;
+ E1.forEach((q,i)=>{m++;const cards=$('#ex1').children[i],bs=cards.querySelectorAll('button');if(sel1[i]!==undefined&&q.opts[sel1[i]][1])n++;
+  bs.forEach((x,k)=>{x.disabled=true;x.classList.remove('on');if(q.opts[k][1])x.classList.add('right');else if(sel1[i]===k)x.classList.add('wrong')});
+  if(!cards.querySelector('.fb'))cards.append(el('div','fb',q.why))});
+ $('#ex2')._sel.forEach(([s,v])=>{m++;const ok=s.value===v;if(ok)n++;s.style.borderColor=ok?'var(--ok)':'var(--bad)'});
+ setScore(5,n,m);const p=Math.round(n/m*10);
+ $('#fb5').innerHTML='<div class="fb '+(n>=m*.8?'ok':'no')+'">Phần I và II: <b>'+n+'/'+m+'</b> câu đúng (≈ '+p+'/10 điểm). '+(n===m?'Xuất sắc!':'Xem các ô đỏ và lời giải để sửa. Phần III tự đối chiếu với gợi ý đáp án.')+'</div>'};
+$('#rst5').onclick=build5;build5();
+</script><!-- KHTN6-PHIM-T: giữ phím T để mở Giơ Thẻ khi bài chạy trong website. Xoá khối này là bài trở lại như cũ. -->
+<script>(function(){if(window.parent===window)return;var h=0,luc=0,nghi=[];
+function go(t){return t&&(t.isContentEditable||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.tagName==='INPUT'&&!/^(button|checkbox|radio|range|submit|reset|color|file)$/i.test(t.type))}
+function thoi(){clearTimeout(h);h=0}
+addEventListener('keydown',function(e){if(e.code!=='KeyT'||e.repeat||h||e.ctrlKey||e.metaKey||e.altKey||go(e.target))return;luc=e.timeStamp;h=setTimeout(goi,550)},true);
+function goi(){h=0;parent.postMessage({khtn6:'giu-T'},'*')}
+addEventListener('keyup',function(e){if(e.code!=='KeyT')return;var du=h&&e.timeStamp-luc>=550;thoi();if(du)goi()},true);addEventListener('blur',thoi);
+addEventListener('message',function(e){if(e.source!==parent||!e.data)return;if(e.data.khtn6==='nghi'){nghi=[].filter.call(document.querySelectorAll('video,audio'),function(m){return!m.paused&&!m.muted});nghi.forEach(function(m){m.pause()})}
+else if(e.data.khtn6==='tiep'){nghi.forEach(function(m){var p=m.play();if(p)p.catch(function(){})});nghi=[]}})})();</script>
+<!-- /KHTN6-PHIM-T -->
+</body></html>

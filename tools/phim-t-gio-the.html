@@ -1,0 +1,27 @@
+<!-- KHTN6-PHIM-T: cầu nối Giơ Thẻ với website. -->
+<script>(function(){if(window.parent===window)return;var h=0,luc=0,giu=false;
+function go(t){return t&&(t.isContentEditable||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.tagName==='INPUT'&&!/^(button|checkbox|radio|range|submit|reset|color|file)$/i.test(t.type))}
+/* Bấm nhanh T: thêm 10 giây như cũ. Giữ T: ẩn Giơ Thẻ, quay lại bài. */
+addEventListener('keydown',function(e){if(e.gia||e.code!=='KeyT'||e.ctrlKey||e.metaKey||e.altKey||go(e.target))return;e.stopImmediatePropagation();e.preventDefault();if(e.repeat||giu)return;giu=true;luc=e.timeStamp;h=setTimeout(goi,550)},true);
+function goi(){h=0;parent.postMessage({khtn6:'an'},'*')}
+addEventListener('keyup',function(e){if(e.code!=='KeyT')return;giu=false;if(!h)return;clearTimeout(h);h=0;if(e.timeStamp-luc>=550)return goi();var k=new KeyboardEvent('keydown',{key:'t',code:'KeyT',bubbles:true,cancelable:true});k.gia=true;(document.activeElement||document.body).dispatchEvent(k)},true);
+addEventListener('blur',function(){clearTimeout(h);h=0;giu=false});
+function P(){var g=window.GT;return g&&g.play&&!g.play.closed?g.play:null}
+function hop(){return document.querySelector('.modal-back')}
+function khi(f,n){if(window.GT&&GT.scanner&&document.querySelector('.app'))f();else if((n=n||0)<100)setTimeout(function(){khi(f,n+1)},60)}
+function hien(d){var p=P();window.focus();if(p){if(p.musicOn&&p.curMusic)GTAudio.play(p.curMusic);p.sc.setActive(p.camOk);p.st.focus();if(p.paused)p.flash('Tạm dừng · bấm P');return}
+if(hop())return;
+if(d.trang==='soan'){if(location.hash!=='#/banks')location.hash='#/banks';return}
+if(d.bai){var re=new RegExp('b(à|a)i\\s*0*'+d.bai+'(?!\\d)','i'),b=Store.list('bank').filter(function(x){return re.test(String(x.title).normalize('NFC'))})[0];if(b&&GT.cfg().lastBank!==b.id)GT.saveCfg({lastBank:b.id})}
+if(location.hash.replace(/^#\/?/,'')&&location.hash!=='#/home')location.hash='#/home';else GT.route();
+var g=document.getElementById('h-go');if(g)g.focus({preventScroll:true})}
+function an(){var p=P();if(p){if(p.state==='q'&&!p.paused&&p.phase!=='raise')p.action('pause');p.sc.setActive(false)}else if(window.GT&&GT.scanner){if(!hop()&&/camera/.test(location.hash))location.hash='#/home';GT.scanner.setActive(false);GT.scanner.stopCamera()}
+if(window.GTAudio)GTAudio.stop();if(document.fullscreenElement)document.exitFullscreen().catch(function(){})}
+/* Lớp lấy từ danh sách của website: chỉ thêm lớp chưa có, không ghi đè; lớp giáo viên đã xoá thì không tự hiện lại */
+function lop(ds){var K='khtn6.giothe.lop',da=[];try{da=JSON.parse(localStorage.getItem(K)||'[]')}catch(x){}var co=Store.list('class').map(function(c){return String(c.name).replace(/^lớp\s*/i,'').replace(/[.\-_\s]/g,'/')}),L=ds.filter(function(l){return co.indexOf(l.ten)<0&&da.indexOf(l.ten)<0&&l.hs.length});if(!L.length)return;
+Promise.all(L.map(function(l){da.push(l.ten);return Store.put({kind:'class',name:l.ten,students:l.hs.filter(function(s){return s[0]>0&&s[0]<=60}).map(function(s){return{no:s[0],name:s[1]}})})})).then(function(){try{localStorage.setItem(K,JSON.stringify(da))}catch(x){}if(!P()&&!hop())GT.route()})}
+/* Đề quét thẻ soạn sẵn: mỗi đề chỉ đưa vào một lần; giáo viên sửa hay xoá thì giữ nguyên ý giáo viên */
+function de(ds){var K='khtn6.giothe.de',da=[];try{da=JSON.parse(localStorage.getItem(K)||'[]')}catch(x){}var co=Store.list('bank').map(function(b){return b.title}),L=ds.filter(function(d){return da.indexOf(d.ma)<0&&co.indexOf(d.ten)<0});if(!L.length)return;var t=Date.now();
+L.slice().reverse().reduce(function(truoc,d,i){return truoc.then(function(){da.push(d.ma);return Store.put({kind:'bank',title:d.ten,source:'Soạn theo SGK',questions:d.cau,created:t+i*10})}).then(function(){return new Promise(function(r){setTimeout(r,15)})})},Promise.resolve()).then(function(){try{localStorage.setItem(K,JSON.stringify(da))}catch(x){}if(!P()&&!hop())GT.route()})}
+addEventListener('message',function(e){var d=e.data;if(e.source!==parent||!d)return;if(d.khtn6==='de')return khi(function(){de(d.ds||[])});if(d.khtn6==='lop')return khi(function(){lop(d.ds||[])});if(d.khtn6==='hien')khi(function(){hien(d)});else if(d.khtn6==='an')an();else if(d.khtn6==='nap-lai'&&!P()&&!hop())location.reload()})})();</script>
+<!-- /KHTN6-PHIM-T -->

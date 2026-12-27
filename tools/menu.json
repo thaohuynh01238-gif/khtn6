@@ -1,0 +1,38 @@
+{
+  "ten": "Mô phỏng KHTN 6",
+  "tieuDePhu": "Phòng thí nghiệm ảo 3D cho lớp học",
+  "kicker": "Phòng thí nghiệm ảo · Chương trình GDPT 2018",
+  "gioiThieu": "Bộ mô phỏng, thực hành ảo và mô hình 3D tương tác cho Khoa học tự nhiên 6, xếp theo chương và thứ tự bài trong sách Kết nối tri thức với cuộc sống. Mở ngay bằng trình duyệt trên máy tính, máy chiếu, không cần cài đặt hay kết nối mạng.",
+  "tacGia": {
+    "anh": "design/anh/trang-chu.jpg",
+    "nhanAnh": "Bài 19 · Tế bào",
+    "ten": "Khoa học tự nhiên 6",
+    "dong": ["Theo sách Kết nối tri thức với cuộc sống"]
+  },
+  "subjects": {
+    "khtn": {"name": "Khoa học tự nhiên", "color": "#33cf74"}
+  },
+  "lessons": {
+    "bai-18": {"so": 18, "title": "Bài 18. Tế bào – Đơn vị cơ bản của sự sống", "kind": "mp", "file": "bai/bai-18.html", "desc": "hình dạng, kích thước tế bào, da, thần kinh, vi khuẩn, lá cây", "nhiemVu": "nhiem-vu/bai-18/index.html"},
+    "bai-18-video": {"title": "Video: Hình dạng một số loại tế bào", "kind": "tm", "file": "bai/bai-18-video.mp4", "desc": "Bài 18, Hình 18.1, bài giảng"},
+    "bai-18-tro-choi": {"title": "Trò chơi: Kích thước và hình dạng tế bào", "kind": "tc", "file": "bai/bai-18-tro-choi.html", "desc": "Bài 18, luyện tập, bài tập"},
+    "bai-19": {"so": 19, "title": "Bài 19. Cấu tạo và chức năng các thành phần của tế bào", "kind": "mp", "file": "bai/bai-19.html", "desc": "màng tế bào, tế bào chất, nhân, nhân sơ, nhân thực, lục lạp", "nhiemVu": "nhiem-vu/bai-19/index.html", "soPhieu": 2},
+    "bai-19-video": {"title": "Video: Cấu tạo của tế bào", "kind": "tm", "file": "bai/bai-19-video.mp4", "desc": "Bài 19, bài giảng"},
+    "bai-20": {"so": 20, "title": "Bài 20. Sự lớn lên và sinh sản của tế bào", "kind": "mp", "file": "bai/bai-20.html", "desc": "tế bào lớn lên, phân chia, cây ngô, đa bào, đơn bào, thay thế tế bào", "nhiemVu": "nhiem-vu/bai-20/index.html", "soPhieu": 2},
+    "bai-21": {"so": 21, "title": "Bài 21. Thực hành: Quan sát và phân biệt một số loại tế bào", "kind": "th", "file": "bai/bai-21.html", "desc": "kính hiển vi, tiêu bản, hành tây, trứng cá", "nhiemVu": "nhiem-vu/bai-21/index.html"},
+    "bai-23": {"so": 23, "title": "Bài 23. Tổ chức cơ thể đa bào", "kind": "mp", "file": "bai/bai-23.html", "desc": "mô, cơ quan, hệ cơ quan, cơ thể", "nhiemVu": "nhiem-vu/bai-23/index.html"},
+    "bai-24": {"so": 24, "title": "Bài 24. Thực hành: Quan sát và mô tả cơ thể đơn bào, cơ thể đa bào", "kind": "th", "file": "bai/bai-24.html", "desc": "giọt nước ao, cơ thể người, lúa, bưởi, tiêu bản", "nhiemVu": "nhiem-vu/bai-24/index.html"},
+    "bo-te-bao": {"title": "Bộ mô hình tế bào", "kind": "mh", "file": "bai/bo-te-bao.html", "desc": "tế bào động vật, thực vật, nhân sơ"},
+    "co-the-nguoi": {"title": "Cơ thể người", "kind": "mh", "file": "bai/co-the-nguoi.html", "desc": "hệ cơ, xương, tiêu hoá, hô hấp, tuần hoàn, thần kinh"},
+    "cay-cam": {"title": "Cây cam (Hình 23.6)", "kind": "mh", "file": "bai/cay-cam.html", "desc": "rễ, thân, lá, hoa, quả"}
+  },
+  "menu": {
+    "khtn": {
+      "6": [
+        {"chapter": "Chương V. Tế bào", "lessons": ["bai-18", "bai-19", "bai-20", "bai-21"]},
+        {"chapter": "Chương VI. Từ tế bào đến cơ thể", "lessons": ["bai-23", "bai-24"]},
+        {"chapter": "Học liệu thêm", "lessons": ["bai-18-video", "bai-19-video", "bai-18-tro-choi", "bo-te-bao", "co-the-nguoi", "cay-cam"]}
+      ]
+    }
+  }
+}

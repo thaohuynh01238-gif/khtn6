@@ -1,0 +1,27 @@
+/* Nhạc nền và tiếng động: tự soạn, phát bằng Web Audio, không dùng tệp âm thanh. */
+(function (W) {
+'use strict';
+var A = null, tong, nhacBus, tieng, bai = '', hen = 0, b = 0, ke = 0, K = 'khtn6.nhac', bat = true; try { bat = localStorage.getItem(K) !== '0'; } catch (e) {}
+var f = function (n) { return 440 * Math.pow(2, (n - 69) / 12); };
+function mo() { if (A) { if (A.state === 'suspended') A.resume(); return true; } var C = W.AudioContext || W.webkitAudioContext; if (!C) return false; A = new C(); tong = A.createDynamicsCompressor(); tong.connect(A.destination); nhacBus = A.createGain(); nhacBus.gain.value = bat ? .34 : 0; nhacBus.connect(tong); tieng = A.createGain(); tieng.gain.value = .5; tieng.connect(tong); return true; }
+function not(n, t, d, o) { var g = A.createGain(), x = A.createOscillator(), l = A.createBiquadFilter(); x.type = o.k || 'triangle'; x.frequency.setValueAtTime(o.tu ? f(o.tu) : f(n), t); if (o.tu) x.frequency.exponentialRampToValueAtTime(f(n), t + (o.truot || .08)); l.type = 'lowpass'; l.frequency.value = o.lp || 5200; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(o.v || .2, t + (o.a || .008)); g.gain.exponentialRampToValueAtTime(.0001, t + d); x.connect(l); l.connect(g); g.connect(o.ra || nhacBus); x.start(t); x.stop(t + d + .05); }
+function go(n, t, v) { not(n, t, .55, { v: v || .17, k: 'sine' }); not(n + 12, t, .22, { v: (v || .17) * .32, k: 'triangle' }); not(n + 28, t, .07, { v: (v || .17) * .18, k: 'sine' }); }   /* tiếng mộc cầm */
+var nhieuB = null; function lac(t, v, hp) { if (!nhieuB) { nhieuB = A.createBuffer(1, A.sampleRate * .2, A.sampleRate); var d = nhieuB.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } var s = A.createBufferSource(), g = A.createGain(), h = A.createBiquadFilter(); s.buffer = nhieuB; h.type = 'highpass'; h.frequency.value = hp || 7000; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .06); s.connect(h); h.connect(g); g.connect(nhacBus); s.start(t); s.stop(t + .1); }
+/* mỗi bài: 8 ô nhịp x 8 móc đơn */
+var BAI = {
+  nha: { bpm: 96, hop: [[48, 60, 64, 67], [45, 57, 60, 64], [41, 57, 60, 65], [43, 59, 62, 67], [48, 60, 64, 67], [52, 59, 64, 67], [41, 57, 60, 65], [43, 59, 62, 65]], gd: '72 . 76 . 79 . 76 .|72 . 69 . 72 . 76 .|77 . 76 . 72 . 69 .|71 . 74 . 79 . . .|72 . 76 . 79 . 84 .|83 . 79 . 76 . 79 .|81 . 77 . 76 . 72 .|74 . 71 . 72 . . .' },
+  lam: { bpm: 124, hop: [[45, 57, 60, 64], [41, 57, 60, 65], [48, 60, 64, 67], [43, 59, 62, 67], [45, 57, 60, 64], [50, 57, 62, 65], [40, 56, 59, 64], [40, 56, 59, 62]], gd: '69 . 72 76 . 72 76 .|77 . 76 72 . 69 72 .|79 . 76 72 . 76 79 .|74 . 71 74 . 79 . .|81 . 76 72 . 76 81 .|77 . 74 69 . 74 77 .|76 . 71 68 . 71 76 .|80 . 76 . 71 . . .', nhanh: 1 }
+};
+function nhip() { if (!bai || !A) return; var B = BAI[bai], d = 30 / B.bpm; if (ke < A.currentTime - .5) ke = A.currentTime + .05; while (ke < A.currentTime + .35) { var o = Math.floor(b / 8) % 8, i = b % 8, H = B.hop[o], g = B.gd.split('|')[o].split(' ')[i], t = ke + (i % 2 ? d * .12 : 0); if (g !== '.') go(+g, t, B.nhanh ? .15 : .18);
+  if (B.nhanh) { if (i % 2 === 0) not(H[0] - (i % 4 ? 0 : 0), t, .22, { v: .3, k: 'triangle', lp: 700 }); if (i === 0 || i === 4) not(30, t, .16, { v: .5, k: 'sine', tu: 52, truot: .09 }); if (i === 2 || i === 6) lac(t, .13, 2600); lac(t, .035); if (i % 2) H.slice(1).forEach(function (n) { not(n + 12, t, .13, { v: .035, k: 'sawtooth', lp: 1900 }); }); }
+  else { if (i === 0 || i === 5) not(H[0], t, .7, { v: .26, k: 'triangle', lp: 600 }); if (i === 0) H.slice(1).forEach(function (n) { not(n, t, d * 7.600, { v: .045, k: 'triangle', a: .25, lp: 1500 }); }); if (i % 2) lac(t, .022); if (i === 2 || i === 6) go(H[1 + (i >> 2)] + 12, t, .06); }
+  ke += d; b++; } }
+var T = { cham: [[76, 0, .08]], dung: [[79, 0, .12], [84, .09, .22], [88, .18, .3]], sai: [[56, 0, .18], [51, .15, .32]], chuoi: [[79, 0, .1], [83, .07, .1], [86, .14, .1], [91, .21, .35]], het: [[72, 0, .16], [76, .13, .16], [79, .26, .16], [84, .39, .5], [88, .39, .5], [91, .52, .6]], sao: [[91, 0, .14], [96, .08, .4]], tich: [[96, 0, .04]] };
+W.NHAC = {
+  get bat() { return bat; }, phat: function (x) { if (x === bai) return mo(); bai = x || ''; if (!mo()) return; clearInterval(hen); b = 0; ke = A.currentTime + .08; if (bai && bat) hen = setInterval(nhip, 90); },
+  doi: function () { bat = !bat; try { localStorage.setItem(K, bat ? '1' : '0'); } catch (e) {} if (mo()) { nhacBus.gain.setTargetAtTime(bat ? .34 : 0, A.currentTime, .08); clearInterval(hen); if (bat && bai) { ke = A.currentTime + .08; hen = setInterval(nhip, 90); } } return bat; },
+  keu: function (x) { if (!bat && x !== 'dung' && x !== 'sai') return; if (!bat || !mo()) return; var t = A.currentTime + .01; T[x].forEach(function (n) { not(n[0], t + n[1], n[2] + .12, { v: x === 'sai' ? .22 : .26, k: x === 'sai' ? 'sawtooth' : 'triangle', lp: x === 'sai' ? 900 : 6000, ra: tieng }); }); }
+};
+document.addEventListener('visibilitychange', function () { if (!A) return; if (document.hidden) { clearInterval(hen); A.suspend(); } else { A.resume(); if (bai && bat) { clearInterval(hen); ke = A.currentTime + .1; hen = setInterval(nhip, 90); } } });
+['pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, function () { if (bai || A) mo(); if (bai && bat && !hen) { b = 0; ke = A.currentTime + .08; hen = setInterval(nhip, 90); } }, { capture: true }); });
+})(window);

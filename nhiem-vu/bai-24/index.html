@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài 24. Thực hành: Quan sát cơ thể đơn bào, cơ thể đa bào</title>
+<link rel="icon" href="../../design/logo/favicon-32.png">
+<link rel="stylesheet" href="../../design/fonts-local.css">
+<link rel="stylesheet" href="../phieu.css">
+</head>
+<body>
+<div id="phieu"></div>
+<script>
+/* Sinh từ nguon-bai/lop-hoc/noi-dung/phieu.py. Toạ độ ô tính trên trang rộng 1120, cao 1584 */
+window.PHIEU = {
+ "ma": "bai-24",
+ "luuTam": "bai-24-chuan-bi",
+ "tep": "Phiếu chuẩn bị Bài 24",
+ "tieuDe": "Bài 24. Thực hành: Quan sát cơ thể đơn bào, cơ thể đa bào",
+ "rong": 1120,
+ "cao": 1584,
+ "ngay": {
+  "x": 850,
+  "y": 1568,
+  "co": 17
+ },
+ "le": 8,
+ "dem": 4,
+ "phong": 430,
+ "o": [
+  {
+   "k": "ten",
+   "ten": "Họ và tên",
+   "kieu": "dong",
+   "x": 159,
+   "y": 15,
+   "w": 721,
+   "h": 40,
+   "toiDa": 60,
+   "batBuoc": true
+  },
+  {
+   "k": "lop",
+   "ten": "Lớp",
+   "kieu": "dong",
+   "x": 953,
+   "y": 15,
+   "w": 124,
+   "h": 40,
+   "toiDa": 10,
+   "batBuoc": true
+  },
+  {
+   "k": "giay",
+   "ten": "Sinh vật 1",
+   "kieu": "dong",
+   "x": 65,
+   "y": 436,
+   "w": 311,
+   "h": 46,
+   "toiDa": 30,
+   "hoi": "Câu 1. Sinh vật số 1 tên là gì? (trùng roi xanh, trùng giày, trùng biến hình)",
+   "vung": [
+    58,
+    429,
+    325,
+    60
+   ]
+  },
+  {
+   "k": "roi",
+   "ten": "Sinh vật 2",
+   "kieu": "dong",
+   "x": 404,
+   "y": 436,
+   "w": 311,
+   "h": 46,
+   "toiDa": 30,
+   "hoi": "Câu 1. Sinh vật số 2 tên là gì? (trùng roi xanh, trùng giày, trùng biến hình)",
+   "vung": [
+    397,
+    429,
+    325,
+    60
+   ]
+  },
+  {
+   "k": "bien",
+   "ten": "Sinh vật 3",
+   "kieu": "dong",
+   "x": 744,
+   "y": 436,
+   "w": 311,
+   "h": 46,
+   "toiDa": 30,
+   "hoi": "Câu 1. Sinh vật số 3 tên là gì? (trùng roi xanh, trùng giày, trùng biến hình)",
+   "vung": [
+    737,
+    429,
+    325,
+    60
+   ]
+  },
+  {
+   "k": "qh",
+   "ten": "Quang hợp",
+   "x": 566,
+   "y": 507,
+   "w": 489,
+   "h": 46,
+   "toiDa": 90,
+   "hoi": "Câu 1. Sinh vật nào quang hợp được? Nhờ dấu hiệu gì em biết?",
+   "vung": [
+    559,
+    500,
+    503,
+    60
+   ]
+  },
+  {
+   "k": "s_tham",
+   "ten": "Thứ tự: Dùng giấy thấm hút phần nước",
+   "kieu": "dong",
+   "x": 65,
+   "y": 655,
+   "w": 50,
+   "h": 40,
+   "toiDa": 1,
+   "hoi": "Câu 2. Bước này là bước thứ mấy? Dùng giấy thấm hút phần nước tràn ra ngoài lamen.",
+   "vung": [
+    58,
+    648,
+    64,
+    54
+   ]
+  },
+  {
+   "k": "s_khuay",
+   "ten": "Thứ tự: Dùng thìa khuấy đều nước ao ",
+   "kieu": "dong",
+   "x": 65,
+   "y": 710,
+   "w": 50,
+   "h": 40,
+   "toiDa": 1,
+   "hoi": "Câu 2. Bước này là bước thứ mấy? Dùng thìa khuấy đều nước ao trong cốc.",
+   "vung": [
+    58,
+    703,
+    64,
+    54
+   ]
+  },
+  {
+   "k": "s_xem",
+   "ten": "Thứ tự: Quan sát ở vật kính 10x rồi ",
+   "kieu": "dong",
+   "x": 65,
+   "y": 765,
+   "w": 50,
+   "h": 40,
+   "toiDa": 1,
+   "hoi": "Câu 2. Bước này là bước thứ mấy? Quan sát ở vật kính 10x rồi 40x.",
+   "vung": [
+    58,
+    758,
+    64,
+    54
+   ]
+  },
+  {
+   "k": "s_nho",
+   "ten": "Thứ tự: Hút một giọt nước nhỏ lên la",
+   "kieu": "dong",
+   "x": 65,
+   "y": 820,
+   "w": 50,
+   "h": 40,
+   "toiDa": 1,
+   "hoi": "Câu 2. Bước này là bước thứ mấy? Hút một giọt nước nhỏ lên lam kính rồi đậy lamen.",
+   "vung": [
+    58,
+    813,
+    64,
+    54
+   ]
+  },
+  {
+   "k": "th1",
+   "ten": "Hệ tiêu hoá: cơ quan",
+   "x": 318,
+   "y": 1087,
+   "w": 366,
+   "h": 60,
+   "toiDa": 100,
+   "hoi": "Câu 3. Kể tên các cơ quan của hệ tiêu hoá",
+   "vung": [
+    311,
+    1080,
+    380,
+    74
+   ]
+  },
+  {
+   "k": "th2",
+   "ten": "Hệ tiêu hoá: vị trí",
+   "x": 715,
+   "y": 1087,
+   "w": 326,
+   "h": 60,
+   "toiDa": 100,
+   "hoi": "Câu 3. Hệ tiêu hoá nằm ở đâu trên cơ thể?",
+   "vung": [
+    708,
+    1080,
+    340,
+    74
+   ]
+  },
+  {
+   "k": "tu1",
+   "ten": "Hệ tuần hoàn: cơ quan",
+   "x": 318,
+   "y": 1165,
+   "w": 366,
+   "h": 60,
+   "toiDa": 100,
+   "hoi": "Câu 3. Kể tên các cơ quan của hệ tuần hoàn",
+   "vung": [
+    311,
+    1158,
+    380,
+    74
+   ]
+  },
+  {
+   "k": "tu2",
+   "ten": "Hệ tuần hoàn: vị trí",
+   "x": 715,
+   "y": 1165,
+   "w": 326,
+   "h": 60,
+   "toiDa": 100,
+   "hoi": "Câu 3. Hệ tuần hoàn nằm ở đâu trên cơ thể?",
+   "vung": [
+    708,
+    1158,
+    340,
+    74
+   ]
+  },
+  {
+   "k": "tk1",
+   "ten": "Hệ thần kinh: cơ quan",
+   "x": 318,
+   "y": 1243,
+   "w": 366,
+   "h": 60,
+   "toiDa": 100,
+   "hoi": "Câu 3. Kể tên các cơ quan của hệ thần kinh",
+   "vung": [
+    311,
+    1236,
+    380,
+    74
+   ]
+  },
+  {
+   "k": "tk2",
+   "ten": "Hệ thần kinh: vị trí",
+   "x": 715,
+   "y": 1243,
+   "w": 326,
+   "h": 60,
+   "toiDa": 100,
+   "hoi": "Câu 3. Hệ thần kinh nằm ở đâu trên cơ thể?",
+   "vung": [
+    708,
+    1236,
+    340,
+    74
+   ]
+  },
+  {
+   "k": "cay",
+   "ten": "Tên cây",
+   "kieu": "dong",
+   "x": 158,
+   "y": 1455,
+   "w": 254,
+   "h": 46,
+   "toiDa": 30,
+   "hoi": "Câu 4. Cây em định mang đến lớp là cây gì?",
+   "vung": [
+    151,
+    1448,
+    268,
+    60
+   ]
+  },
+  {
+   "k": "cqcay",
+   "ten": "Cơ quan của cây",
+   "x": 661,
+   "y": 1455,
+   "w": 394,
+   "h": 46,
+   "toiDa": 90,
+   "hoi": "Câu 4. Em thấy cây đó có những cơ quan nào?",
+   "vung": [
+    654,
+    1448,
+    408,
+    60
+   ]
+  }
+ ],
+ "deBai": "Đọc SGK trang 83 đến 85 và điền trước buổi thực hành."
+};
+</script>
+<script src="nen.js"></script>
+<script src="../cau-hinh.js"></script>
+<script src="../qrcode.js"></script>
+<script src="../phieu.js"></script>
+</body>
+</html>
