@@ -4,7 +4,7 @@ Mở: bấm đúp `index.html` hoặc biểu tượng trên màn hình nền. Kh
 Phím tắt: M ẩn/hiện danh sách, [ và ] chuyển bài, giữ T mở hoặc ẩn Giơ Thẻ.
 
 ## Đăng nhập, lớp học
-- Học sinh: mã số học sinh, lần đầu dùng ngày sinh viết liền rồi đặt mật khẩu mới. Giáo viên: thẻ Giáo viên ở màn đăng nhập, vào thẳng mô phỏng.
+- Học sinh: mã số học sinh và mật khẩu 4 số giáo viên phát (Quản lí lớp học, thẻ Tài khoản, nút Xuất danh sách mật khẩu). Giáo viên: thẻ Giáo viên ở màn đăng nhập, vào thẳng mô phỏng.
 - Trên cùng có ba nút: Quản lí lớp học (điểm, chuẩn bị bài, tài khoản, xuất Excel) Bài học (mở bài, hạn nộp, nhập đề) và Đồng bộ dữ liệu (tải hết về máy). Thẻ Thống kê nằm trong Quản lí lớp học.
 - Chưa nối Google thì website chạy chế độ dùng thử: dữ liệu chỉ ở máy này. Nối Google: xem `HUONG-DAN-GOOGLE-DRIVE.md`.
 - Thư mục `RIENG-TU` cạnh thư mục web có thông tin học sinh, không đưa lên mạng.

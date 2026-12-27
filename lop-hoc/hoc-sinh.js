@@ -17,7 +17,7 @@ function dau() {
   $('bNhac').onclick = function () { this.innerHTML = IC(NHAC.doi() ? 'nhac' : 'tat'); };
   $('bRa').onclick = function () { hop(P.ten, 'Lớp ' + P.lop + ', mã số ' + P.ma + '.', [['Đổi mật khẩu', doiMk], ['Thoát', function () { LH.thoat(); location.replace('dang-nhap.html?lai'); }, 'hong'], ['Đóng']]); };
 }
-function doiMk() { var f = document.createElement('div'); f.style.cssText = 'display:grid;gap:12px'; f.innerHTML = '<input class="o" type="password" placeholder="Mật khẩu đang dùng" aria-label="Mật khẩu đang dùng"><input class="o" type="password" placeholder="Mật khẩu mới, từ 6 kí tự" aria-label="Mật khẩu mới"><p class="bao-loi" hidden></p>'; var i = f.querySelectorAll('input'), l = f.querySelector('p');
+function doiMk() { var f = document.createElement('div'); f.style.cssText = 'display:grid;gap:12px'; f.innerHTML = '<input class="o" type="password" inputmode="numeric" placeholder="Mật khẩu đang dùng" aria-label="Mật khẩu đang dùng"><input class="o" type="password" inputmode="numeric" maxlength="4" placeholder="Mật khẩu mới, đúng 4 số" aria-label="Mật khẩu mới"><p class="bao-loi" hidden></p>'; var i = f.querySelectorAll('input'), l = f.querySelector('p');
   hop('Đổi mật khẩu', f, [['Lưu', function (d) { goi('doiMk', { cu: i[0].value, moi: i[1].value, nho: !!localStorage.getItem('khtn6.phien') }).then(function (r) { P.phien = r.phien; LH.datPhien(P, !!localStorage.getItem('khtn6.phien')); d.remove(); }, function (e) { l.textContent = e.message; l.hidden = false; }); return false; }, 'xanh'], ['Thôi']]); }
 
 function cho(t) { san.innerHTML = '<div class="cho"><div><i class="quay" style="display:block;margin:0 auto 16px"></i>' + esc(t || 'Đang tải') + '</div></div>'; }

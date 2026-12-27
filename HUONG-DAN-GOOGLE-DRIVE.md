@@ -51,7 +51,7 @@ Thư mục và bảng để riêng tư, đừng bật chia sẻ công khai. Riê
 - Máy dùng chung: xong việc bấm **Xoá khỏi máy này**.
 
 ## Khi cần
-- Học sinh quên mật khẩu: Quản lí lớp học > Tài khoản > Đặt lại mật khẩu. Em đó dùng lại ngày sinh rồi đặt mật khẩu mới.
+- Học sinh quên mật khẩu: Quản lí lớp học > Tài khoản > Đổi 4 số khác, rồi đọc số mới cho em. Lộ cả danh sách: chạy hàm `doiHetMatKhau4So` trong trang mã Google.
 - Giáo viên quên mật khẩu: trong trang mã Google, sửa mật khẩu mới trong hàm `datLaiMatKhauGV` rồi chạy hàm đó.
 - Tài khoản thử thuộc lớp "Thử": không bắt đổi mật khẩu, làm bài không giới hạn số lần, không tính vào thống kê chung và không có trong Giơ Thẻ.
 - Sửa mã về sau: **Triển khai** > **Quản lý bản triển khai** > sửa > **Phiên bản mới**, địa chỉ giữ nguyên.

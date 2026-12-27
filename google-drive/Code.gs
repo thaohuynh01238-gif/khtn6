@@ -108,7 +108,22 @@ function caiDatLopHoc() {
   var K = khoGoogle_(); if (D) { var co = {}, ba = {}; K.doc('TaiKhoan').forEach(function (u) { co[u.ma] = 1; }); K.doc('BaiHoc').forEach(function (x) { ba[x.bai] = 1; });
     var m = D.taiKhoan.filter(function (u) { return !co[u.ma]; }), n = D.baiHoc.filter(function (x) { return !ba[x.bai]; }); if (m.length) K.them('TaiKhoan', m); if (n.length) K.them('BaiHoc', n); if (D.cauHoi && +(P.getProperty('verDe') || 0) < D.ver) {   // mỗi bộ đề chỉ nạp một lần, câu giáo viên đã xoá không tự hiện lại
       var cc = {}; K.doc('CauHoi').forEach(function (c) { cc[c.id] = 1; if (/^mau\d+$/.test(c.id)) K.xoa('CauHoi', 'id', c.id); }); var cm = D.cauHoi.filter(function (c) { return !cc[c.id]; }); if (cm.length) K.them('CauHoi', cm); D.cauHoi.forEach(function (c) { if (!c.bat && cc[c.id]) K.sua('CauHoi', 'id', c.id, { bat: '' }); }); P.setProperty('verDe', String(D.ver)); } K.quen('b:TaiKhoan'); K.quen('b:BaiHoc'); K.quen('b:CauHoi'); }
+  matKhau4So_(true);
   Logger.log('Xong. Bảng tính: ' + b.getUrl()); Logger.log('Số tài khoản: ' + K.doc('TaiKhoan').length);
+}
+/** Đặt mật khẩu 4 số MỚI cho TẤT CẢ học sinh (mật khẩu cũ hết hiệu lực). Xem danh sách ở Quản lí lớp học > Tài khoản. */
+function doiHetMatKhau4So() { Logger.log('Đã đặt mật khẩu 4 số cho ' + matKhau4So_(false) + ' học sinh.'); }
+function matKhau4So_(chiThieu) {
+  var K = khoGoogle_(), s = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('lopHoc')).getSheetByName('TaiKhoan'), k = BANG_LH.TaiKhoan.map(function (c) { return c[0]; }), cP = k.indexOf('pin') + 1, dem = 0;
+  if (s.getMaxColumns() < cP) s.insertColumnsAfter(s.getMaxColumns(), cP - s.getMaxColumns());
+  s.getRange(1, cP, s.getMaxRows(), 1).setNumberFormat('@'); s.getRange(1, cP).setValue('Mật khẩu 4 số').setFontWeight('bold').setBackground('#e8def8');
+  K.khoa(function () {
+    var n = s.getLastRow() - 1, loi = LoiLopHoc(K), da = {}; if (n < 1) return; var r = s.getRange(2, 1, n, k.length).getValues(), i = function (c) { return k.indexOf(c); };
+    if (chiThieu) r.forEach(function (x) { if (x[i('pin')]) da[x[i('pin')]] = 1; });
+    r.forEach(function (x) { if (x[i('vai')] !== 'HS' || chiThieu && (x[i('pin')] || x[i('bam')])) return; x[i('pin')] = loi.taoPin(da); x[i('muoi')] = x[i('bam')] = x[i('doi')] = ''; dem++; });
+    ['muoi', 'bam', 'doi', 'pin'].forEach(function (c) { s.getRange(2, i(c) + 1, n, 1).setValues(r.map(function (x) { return [x[i(c)]]; })); }); SpreadsheetApp.flush();
+  });
+  K.quen('b:TaiKhoan'); return dem;
 }
 /** Quên mật khẩu giáo viên: sửa dòng dưới rồi chạy hàm này. */
 function datLaiMatKhauGV() { var moi = 'dien-mat-khau-moi-vao-day'; if (moi === 'dien-mat-khau-moi-vao-day') throw new Error('Sửa mật khẩu mới trong hàm này trước khi chạy'); var K = khoGoogle_(); K.sua('TaiKhoan', 'vai', 'GV', { ns: moi, muoi: '', bam: '', doi: '' }); K.quen('b:TaiKhoan'); }
@@ -117,7 +132,7 @@ function datLaiMatKhauGV() { var moi = 'dien-mat-khau-moi-vao-day'; if (moi === 
 /* LÕI MÁY CHỦ LỚP HỌC KHTN 6. Dùng chung cho Google Apps Script và bản dùng thử trên máy; không gọi thẳng dịch vụ Google.
    LoiLopHoc(kho): kho = {doc, them, sua, xoa, thay, nho, lay, quen, bi, luuAnh, docAnh, boAnh, khoa, gio} */
 var BANG_LH = {
-  TaiKhoan: [['ma', 'Mã số'], ['ten', 'Họ và tên'], ['ns', 'Ngày sinh'], ['lop', 'Lớp'], ['stt', 'Số TT'], ['vai', 'Vai'], ['muoi', 'Muối'], ['bam', 'Mật khẩu (đã mã hoá)'], ['doi', 'Đổi mật khẩu lúc'], ['khoa', 'Khoá'], ['cuoi', 'Đăng nhập gần nhất']],
+  TaiKhoan: [['ma', 'Mã số'], ['ten', 'Họ và tên'], ['ns', 'Ngày sinh'], ['lop', 'Lớp'], ['stt', 'Số TT'], ['vai', 'Vai'], ['muoi', 'Muối'], ['bam', 'Mật khẩu (đã mã hoá)'], ['doi', 'Đổi mật khẩu lúc'], ['khoa', 'Khoá'], ['cuoi', 'Đăng nhập gần nhất'], ['pin', 'Mật khẩu 4 số']],
   BaiHoc: [['bai', 'Mã bài'], ['ten', 'Tên bài'], ['cb', 'Mở chuẩn bị'], ['cbHan', 'Hạn chuẩn bị'], ['lt', 'Mở luyện tập'], ['ltHan', 'Hạn luyện tập'], ['lan', 'Số lần làm'], ['phut', 'Số phút'], ['soCau', 'Số câu mỗi lần'], ['ngay', 'Báo đúng sai ngay'], ['xem', 'Cho xem đáp án'], ['loi', 'Lời dặn'], ['link', 'Đường dẫn thêm']],
   CauHoi: [['id', 'Mã câu'], ['bai', 'Mã bài'], ['dang', 'Dạng'], ['hoi', 'Câu hỏi'], ['a', 'A'], ['b', 'B'], ['c', 'C'], ['d', 'D'], ['dap', 'Đáp án'], ['giai', 'Giải thích'], ['anh', 'Ảnh'], ['bat', 'Dùng']],
   BaiLam: [['luc', 'Nộp lúc'], ['ma', 'Mã số'], ['ten', 'Họ và tên'], ['lop', 'Lớp'], ['bai', 'Mã bài'], ['lan', 'Lần'], ['diem', 'Điểm'], ['dung', 'Số câu đúng'], ['tong', 'Số câu'], ['giay', 'Số giây'], ['tre', 'Trễ hạn'], ['ct', 'Chi tiết'], ['luot', 'Mã lượt']],
@@ -162,35 +177,40 @@ function LoiLopHoc(kho) {
   /* chỉ lấy các dòng có cột c bằng v: dùng trong lúc giữ khoá để cả lớp nộp cùng lúc không phải chờ lâu */
   var loc = function (t, c, v) { return kho.loc ? kho.loc(t, c, v) : kho.doc(t).filter(function (x) { return String(x[c]) === String(v); }); };
   var tk = function (m) { return nhanh('TaiKhoan').filter(function (x) { return String(x.ma) === String(m); })[0]; };
-  var capMk = function (u) { return u.bam ? String(u.muoi).slice(0, 8) : '0'; };
+  var capMk = function (u) { return u.bam ? String(u.muoi).slice(0, 8) : u.pin ? bam256.hmac(kho.bi(), 'pin' + u.ma + u.pin).slice(0, 8) : '0'; };
+  /* mật khẩu 4 số ngẫu nhiên, không trùng nhau, bỏ các số quá dễ đoán */
+  var DE_DOAN = /^(\d)\1{3}$|^(0123|1234|2345|3456|4567|5678|6789|9876|4321|3210|1212|201\d)$/;
+  function taoPin(da) { for (var i = 0; i < 5000; i++) { var p = ('000' + parseInt(ma(8), 16) % 10000).slice(-4); if (!da[p] && !DE_DOAN.test(p)) { da[p] = 1; return p; } } throw Loi('Không tạo được mật khẩu mới.'); }
+  function pinMoi() { var da = {}; kho.doc('TaiKhoan').forEach(function (x) { if (x.pin) da[x.pin] = 1; }); return taoPin(da); }
 
   /* ---- phiên: chữ kí HMAC, không lưu mật khẩu ---- */
   function kiPhien(o) { var p = encodeURIComponent(JSON.stringify(o)); return p + '~' + bam256.hmac(kho.bi(), p); }
   function moKi(s) { var i = String(s || '').lastIndexOf('~'); if (i < 0) return null; var p = s.slice(0, i); if (!bang(bam256.hmac(kho.bi(), p), s.slice(i + 1))) return null; try { return JSON.parse(decodeURIComponent(p)); } catch (e) { return null; } }
   function ai(d, vai) { if (kho.noiBo) return kho.noiBo; var p = moKi(d.phien); if (!p || p.h < kho.gio()) throw Loi('Phiên đăng nhập đã hết. Em đăng nhập lại nhé.', 'phien'); var u = tk(p.m); if (!u || co(u.khoa) || capMk(u) !== p.c) throw Loi('Phiên đăng nhập đã hết. Em đăng nhập lại nhé.', 'phien');
-    if (vai && u.vai !== vai) throw Loi('Tài khoản này không có quyền làm việc đó.', 'quyen'); if (u.vai === 'HS' && !u.bam && !thu(u) && !d.choDoi) throw Loi('Em cần đổi mật khẩu trước.', 'doi'); return u; }
+    if (vai && u.vai !== vai) throw Loi('Tài khoản này không có quyền làm việc đó.', 'quyen'); if (u.vai === 'HS' && !u.bam && !u.pin && !thu(u) && !d.choDoi) throw Loi('Em cần đổi mật khẩu trước.', 'doi'); return u; }
 
   /* tài khoản thử của giáo viên (lớp "Thử"): không bắt đổi mật khẩu, làm bài không giới hạn lần, không tính vào thống kê chung */
   var thu = function (u) { return u.vai === 'HS' && u.lop === 'Thử'; };
-  function dungMk(u, mk) { if (u.bam) return bang(bamMk(mk, u.muoi), u.bam); if (thu(u)) return !!u.ns && bang(mk, String(u.ns)); if (u.vai === 'GV') return bang(mk, String(u.ns)); var n = so(u.ns); return n.length === 8 && bang(so(mk), n) && /^[\d\/\-. ]+$/.test(mk); }
+  function dungMk(u, mk) { if (u.bam) return bang(bamMk(mk, u.muoi), u.bam); if (u.vai === 'HS' && u.pin) return bang(mk.trim(), String(u.pin)); if (thu(u)) return !!u.ns && bang(mk, String(u.ns)); if (u.vai === 'GV') return bang(mk, String(u.ns)); var n = so(u.ns); return n.length === 8 && bang(so(mk), n) && /^[\d\/\-. ]+$/.test(mk); }
 
   var V = {};
   V.ping = function () { return { ten: 'Lớp học KHTN 6' }; };
   V.dangNhap = function (d) {
     var m = chu(d.ma, 40), mk = String(d.mk || '').slice(0, 80), kk = 'sai:' + m.toLowerCase(), n = +(kho.lay(kk) || 0);
     if (!m || !mk) throw Loi('Em nhập đủ tài khoản và mật khẩu nhé.');
-    if (n >= 8) throw Loi('Sai quá nhiều lần. Đợi 2 phút rồi thử lại.');
+    if (n >= 8) throw Loi('Sai quá nhiều lần. Đợi 10 phút rồi thử lại, hoặc hỏi giáo viên.');
     var u = tk(m) || nhanh('TaiKhoan').filter(function (x) { return (x.vai === 'GV' || thu(x)) && String(x.ma).toLowerCase() === m.toLowerCase(); })[0];
-    if (!u || !dungMk(u, mk)) { kho.nho(kk, String(n + 1), 120); throw Loi('Tài khoản hoặc mật khẩu chưa đúng.'); }
+    if (!u || !dungMk(u, mk)) { kho.nho(kk, String(n + 1), 600); throw Loi('Tài khoản hoặc mật khẩu chưa đúng.'); }
     if (co(u.khoa)) throw Loi('Tài khoản đang bị khoá. Hãy hỏi giáo viên.');
     kho.quen(kk); var t = kho.gio();
     try { kho.sua('TaiKhoan', 'ma', u.ma, { cuoi: luc(t) }); } catch (e) {}
-    return { phien: kiPhien({ m: u.ma, c: capMk(u), h: t + (d.nho || u.vai === 'GV' ? 30 * NGAY : 12 * GIO) }), ma: u.ma, ten: u.ten, lop: u.lop, vai: u.vai, phaiDoi: !u.bam && !thu(u) };
+    return { phien: kiPhien({ m: u.ma, c: capMk(u), h: t + (d.nho || u.vai === 'GV' ? 30 * NGAY : 12 * GIO) }), ma: u.ma, ten: u.ten, lop: u.lop, vai: u.vai, phaiDoi: !u.bam && !u.pin && !thu(u) };
   };
   V.doiMk = function (d) {
     d.choDoi = true; var u = ai(d), moi = String(d.moi || '');
     if (!dungMk(u, String(d.cu || ''))) throw Loi('Mật khẩu hiện tại chưa đúng.');
-    if (moi.length < 6 || moi.length > 60) throw Loi('Mật khẩu mới cần từ 6 kí tự trở lên.');
+    if (u.vai === 'HS' ? !/^\d{4}$/.test(moi) : moi.length < 6 || moi.length > 60) throw Loi(u.vai === 'HS' ? 'Mật khẩu mới cần đúng 4 chữ số.' : 'Mật khẩu mới cần từ 6 kí tự trở lên.');
+    if (u.vai === 'HS' && (DE_DOAN.test(moi) || moi === so(u.ns).slice(0, 4) || moi === so(u.ns).slice(4))) throw Loi('Số này dễ đoán quá. Em chọn 4 số khác, không dùng ngày sinh.');
     var s = so(moi), ns = so(u.ns); if (moi === String(u.ma) || moi === String(d.cu) || u.vai === 'HS' && s === ns && s.length === moi.replace(/[\/\-. ]/g, '').length) throw Loi('Mật khẩu mới không được là ngày sinh, mã số hay mật khẩu cũ.');
     var muoi = ma(16), sua = { muoi: muoi, bam: bamMk(moi, muoi), doi: luc(kho.gio()) }; if (u.vai === 'GV') sua.ns = '';
     kho.khoa(function () { kho.sua('TaiKhoan', 'ma', u.ma, sua); }); quen('TaiKhoan');
@@ -279,13 +299,13 @@ function LoiLopHoc(kho) {
 
   /* ---- giáo viên ---- */
   V.qlLop = function (d) { ai(d, 'GV'); var B = {}, C = {}; nhanh('BaiLam', 30).forEach(function (x) { var k = B[x.ma] = B[x.ma] || {}, c = k[x.bai] = k[x.bai] || [0, 0, 0, 0]; if (co(x.tre)) c[3]++; c[0] = Math.max(c[0], +x.diem || 0); c[1]++; c[2] = Math.max(c[2], ms(x.luc)); }); nhanh('ChuanBi', 30).forEach(function (x) { var k = C[x.ma] = C[x.ma] || {}, c = k[x.bai] = k[x.bai] || {}; demCb(c, x); });
-    return { bai: nhanh('BaiHoc').map(gonBai), hs: kho.doc('TaiKhoan').filter(function (u) { return u.vai === 'HS'; }).map(function (u) { return { ma: u.ma, ten: u.ten, ns: u.ns, lop: u.lop, stt: +u.stt || 0, doi: !!u.bam, khoa: co(u.khoa), cuoi: ms(u.cuoi), lam: B[u.ma] || {}, chuan: C[u.ma] || {} }; }) }; };
+    return { bai: nhanh('BaiHoc').map(gonBai), hs: kho.doc('TaiKhoan').filter(function (u) { return u.vai === 'HS'; }).map(function (u) { return { ma: u.ma, ten: u.ten, ns: u.ns, lop: u.lop, stt: +u.stt || 0, doi: !!u.bam, pin: u.bam ? '' : u.pin || '', khoa: co(u.khoa), cuoi: ms(u.cuoi), lam: B[u.ma] || {}, chuan: C[u.ma] || {} }; }) }; };
   V.dsLop = function (d) { ai(d, 'GV'); var o = {}; nhanh('TaiKhoan').forEach(function (u) { if (u.vai === 'HS' && !thu(u)) (o[u.lop] = o[u.lop] || []).push([+u.stt || 0, u.ten]); }); return { lop: Object.keys(o).sort().map(function (k) { return { ten: k, hs: o[k].sort(function (a, b) { return a[0] - b[0]; }) }; }) }; };
   function laHs(m) { var u = kho.doc('TaiKhoan').filter(function (x) { return String(x.ma) === String(m); })[0]; if (!u || u.vai !== 'HS') throw Loi('Không thấy học sinh này.'); return u; }
-  V.datLaiMk = function (d) { ai(d, 'GV'); var u = laHs(d.ma); kho.khoa(function () { kho.sua('TaiKhoan', 'ma', u.ma, { muoi: '', bam: '', doi: '' }); }); quen('TaiKhoan'); kho.quen('sai:' + u.ma); return {}; };
+  V.datLaiMk = function (d) { ai(d, 'GV'); var u = laHs(d.ma), p = ''; kho.khoa(function () { p = pinMoi(); kho.sua('TaiKhoan', 'ma', u.ma, { muoi: '', bam: '', doi: '', pin: p }); }); quen('TaiKhoan'); kho.quen('sai:' + String(u.ma).toLowerCase()); return { pin: p }; };
   V.khoaTk = function (d) { ai(d, 'GV'); var u = laHs(d.ma); kho.khoa(function () { kho.sua('TaiKhoan', 'ma', u.ma, { khoa: d.khoa ? 'Có' : '' }); }); quen('TaiKhoan'); return {}; };
   V.luuHs = function (d) { ai(d, 'GV'); var h = { ma: so(d.ma), ten: chu(d.ten, 60), ns: chu(d.ns, 10), lop: chu(d.lop, 10), stt: +d.stt || 0 }; if (h.ma.length < 6 || !h.ten || !h.lop || !/^\d{2}\/\d{2}\/\d{4}$/.test(h.ns)) throw Loi('Cần đủ mã số, họ tên, lớp và ngày sinh dạng 13/04/2015.');
-    kho.khoa(function () { var cu = kho.doc('TaiKhoan').filter(function (x) { return String(x.ma) === h.ma; })[0]; if (cu && cu.vai !== 'HS') throw Loi('Mã số này không dùng được.'); if (cu) kho.sua('TaiKhoan', 'ma', h.ma, h); else { h.vai = 'HS'; kho.them('TaiKhoan', h); } }); quen('TaiKhoan'); return {}; };
+    kho.khoa(function () { var cu = kho.doc('TaiKhoan').filter(function (x) { return String(x.ma) === h.ma; })[0]; if (cu && cu.vai !== 'HS') throw Loi('Mã số này không dùng được.'); if (cu) kho.sua('TaiKhoan', 'ma', h.ma, h); else { h.vai = 'HS'; h.pin = pinMoi(); kho.them('TaiKhoan', h); } }); quen('TaiKhoan'); return {}; };
   V.qlBai = function (d) { ai(d, 'GV'); var n = {}; nhanh('CauHoi', 30).forEach(function (c) { var k = n[c.bai] = n[c.bai] || { ABCD: 0, DS: 0, TLN: 0 }; if (co(c.bat)) k[c.dang]++; }); return { bai: kho.doc('BaiHoc').map(function (b) { var g = gonBai(b); g.dem = n[b.bai] || { ABCD: 0, DS: 0, TLN: 0 }; return g; }) }; };
   V.luuBai = function (d) { ai(d, 'GV'); var b = d.b || {}, s = {}, h = function (x) { return x ? chu(x, 16) : ''; }; ['cb', 'lt', 'ngay', 'xem'].forEach(function (k) { if (b[k] !== undefined) s[k] = b[k] ? 'Có' : ''; }); ['cbHan', 'ltHan'].forEach(function (k) { if (b[k] !== undefined) s[k] = h(b[k]); }); ['lan', 'phut', 'soCau'].forEach(function (k) { if (b[k] !== undefined) s[k] = Math.max(0, Math.min(200, Math.round(+b[k] || 0))); }); if (b.loi !== undefined) s.loi = chu(b.loi, 500); if (b.link !== undefined) { s.link = chu(b.link, 300); if (s.link && !/^https:\/\//.test(s.link)) throw Loi('Đường dẫn cần bắt đầu bằng https://'); }
     kho.khoa(function () { kho.sua('BaiHoc', 'bai', chu(b.bai, 20), s); }); quen('BaiHoc'); return {}; };
@@ -302,8 +322,8 @@ function LoiLopHoc(kho) {
   V.deThe = function (d) { ai(d, 'GV'); return { de: kho.deThe ? kho.deThe() : [] }; };
   /* đồng bộ về máy giáo viên: từng bảng, từng đợt; không gửi mật khẩu đã mã hoá */
   V.dongBo = function (d) { ai(d, 'GV'); var t = String(d.bang || ''), tu = Math.max(0, +d.tu || 0); if (!Object.prototype.hasOwnProperty.call(BANG_LH, t)) throw Loi('Không có bảng này.'); var r = kho.doc(t), h = r.slice(tu, tu + 3000);
-    if (t === 'TaiKhoan') h = h.map(function (u) { u.bam = u.bam ? 'x' : ''; u.muoi = ''; if (u.vai === 'GV') u.ns = ''; return u; }); return { hang: h, tong: r.length }; };
+    if (t === 'TaiKhoan') h = h.map(function (u) { u.bam = u.bam ? 'x' : ''; u.muoi = ''; u.pin = ''; if (u.vai === 'GV') u.ns = ''; return u; }); return { hang: h, tong: r.length }; };
   V.qlChuanBi = function (d) { ai(d, 'GV'); return { ds: kho.doc('ChuanBi').filter(function (x) { return x.bai === d.bai && (!d.lop || x.lop === d.lop); }).map(function (x) { return { luc: ms(x.luc), ma: x.ma, ten: x.ten, lop: x.lop, loai: x.loai, nd: x.nd, id: x.tep, link: x.link }; }) }; };
 
-  return { goi: function (d) { try { var f = String(d && d.viec || ''); if (f.charAt(0) === '_' || !Object.prototype.hasOwnProperty.call(V, f)) throw Loi('Không hiểu yêu cầu.'); var r = V[f](d); r.ok = true; return r; } catch (e) { if (!e.lh) { try { console.error(e && e.stack || e); } catch (x) {} } return { ok: false, loi: e.lh ? e.message : 'Máy chủ bận, thử lại sau.', ma: e.ma || (e.lh ? '' : 'ban') }; } }, phieu: V._phieu, aiPhieu: V._aiPhieu, cham: cham, bamMk: bamMk };
+  return { goi: function (d) { try { var f = String(d && d.viec || ''); if (f.charAt(0) === '_' || !Object.prototype.hasOwnProperty.call(V, f)) throw Loi('Không hiểu yêu cầu.'); var r = V[f](d); r.ok = true; return r; } catch (e) { if (!e.lh) { try { console.error(e && e.stack || e); } catch (x) {} } return { ok: false, loi: e.lh ? e.message : 'Máy chủ bận, thử lại sau.', ma: e.ma || (e.lh ? '' : 'ban') }; } }, phieu: V._phieu, aiPhieu: V._aiPhieu, cham: cham, bamMk: bamMk, taoPin: taoPin };
 }
