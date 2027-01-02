@@ -488,7 +488,7 @@ if (!fromHash(location.hash) && !(location.hash === '' && !V.s && fromHash(store
 window.addEventListener('hashchange', function () { if (location.hash === '#home') { goHome(); return; } fromHash(location.hash); render(); });
 render();
 /* Có bản mới thì tự tải lại khi quay về thẻ này (dùng thẻ script nên chạy được cả khi bấm đúp tệp) */
-function xemBanMoi() { if (document.hidden || gt.open) return; var s = document.createElement('script'); s.src = 'phien-ban.js?' + Date.now(); s.onload = function () { s.remove(); if (window.PHIEN_BAN && window.PHIEN_BAN !== '6f70f0f97164' && store.get('khtn6.tai') !== window.PHIEN_BAN) { store.set('khtn6.tai', window.PHIEN_BAN); location.reload(); } }; s.onerror = function () { s.remove(); }; document.head.appendChild(s); }
+function xemBanMoi() { if (document.hidden || gt.open) return; var s = document.createElement('script'); s.src = 'phien-ban.js?' + Date.now(); s.onload = function () { s.remove(); if (window.PHIEN_BAN && window.PHIEN_BAN !== '3ae5cd0f89df' && store.get('khtn6.tai') !== window.PHIEN_BAN) { store.set('khtn6.tai', window.PHIEN_BAN); location.reload(); } }; s.onerror = function () { s.remove(); }; document.head.appendChild(s); }
 window.addEventListener('focus', xemBanMoi); document.addEventListener('visibilitychange', xemBanMoi); setInterval(xemBanMoi, 20000);
 window.__app = { V: V, get CUR() { return CUR; }, open: open, D: D };
 })();
